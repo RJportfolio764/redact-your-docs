@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Step-by-step guide · Redact Your Docs</title>
-<meta name="description" content="Every click to install and use Redact Your Docs on a Mac, with a picture of each screen. Free, no account, works with Wi-Fi off after setup.">
+<meta name="description" content="Every click to install and use Redact Your Docs on a Mac, with a picture of each screen. Free, no account, a local AI model that works offline on your device.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
@@ -22,6 +22,7 @@
 .g-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .g-meta li { padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: .92rem; font-weight: 600; }
 .g-meta li span { color: var(--muted); font-weight: 500; }
+.local-note { margin-top: 18px; max-width: 72ch; }
 
 .g-layout { display: grid; gap: 32px; padding-bottom: 80px; }
 @media (min-width: 1000px) { .g-layout { grid-template-columns: 230px minmax(0, 1fr); gap: 48px; align-items: start; } }
@@ -104,6 +105,7 @@
       <li>First time: <span>a few minutes of clicking, then about 5–20 minutes of waiting, once</span></li>
       <li>After that: <span>about 1 minute per document</span></li>
     </ul>
+    <p class="callout callout-warm local-note"><strong>Everything happens on your device.</strong>Names, companies and addresses are found by a local AI model, <strong>GLiNER2 PII</strong> (open source, by Fastino). It's downloaded once during setup (about 1.2 GB) and then runs offline on your Mac's own processor. Scans and photos are read with Apple Vision, built into macOS. After setup, nothing needs the internet. That's the goal of this tool.</p>
   </div>
 
   <div class="wrap g-layout">
@@ -194,7 +196,7 @@
           <li><strong>One small message</strong> appears: Redact Your Docs is setting itself up. Click <span class="ui">OK</span>.</li>
           <li><strong>No window and no Dock icon appear. That's normal.</strong> It works quietly in the background.</li>
           <li><strong>If your Mac asks, allow notifications.</strong> They show each step (Step 1 of 4 … Step 4 of 4).</li>
-          <li><strong>Don't open the app again</strong> while it works. It downloads about 1.5 GB once, so it can take up to 20 minutes, depending on your internet. You can keep using your Mac.</li>
+          <li><strong>Don't open the app again</strong> while it works. It downloads the local AI model and tools (about 1.5 GB) once, so it can take up to 20 minutes, depending on your internet. You can keep using your Mac.</li>
           <li>When it's ready, <strong>your web browser opens by itself</strong> and shows the Redact Your Docs page.</li>
         </ol>
         <p class="callout"><strong>Good to know</strong>The page's address starts with <code>127.0.0.1</code>, which means this computer. It's not a website on the internet. The badge at the top says <span class="ui">Running on this Mac</span>.</p>
@@ -391,7 +393,7 @@ Document follows.</pre>
           <li>Optional, to remove everything it downloaded and saved: in Finder, choose <span class="ui">Go → Go to Folder…</span> (<kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>G</kbd>), paste each line below, press Return, and drag the folder that opens to the Trash:
             <ul class="path-list">
               <li><code>~/Library/Application Support/Redact Your Docs</code> (its tools, settings and saved real values)</li>
-              <li><code>~/Library/Caches/redactyourdocs</code> (the detection model and a cache of the downloaded components, about 2.5 GB)</li>
+              <li><code>~/Library/Caches/redactyourdocs</code> (the local AI model and a cache of the downloaded components, about 2.5 GB)</li>
               <li><code>~/Library/Logs/Redact Your Docs</code> (log files; they never contain your documents)</li>
             </ul>
           </li>

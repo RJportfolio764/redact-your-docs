@@ -7,6 +7,8 @@ other personal details in your documents and swaps them for placeholders like `[
 you ask ChatGPT, Claude or Gemini about them. The AI can still follow the document, and dollar amounts on tax forms
 stay. When the AI answers, paste its reply back into Redact Your Docs and **Restore** puts the real names back.
 
+**Everything happens on your device.** Names, companies and addresses are found by a local AI model, [GLiNER2 PII](https://huggingface.co/fastino/gliner2-privacy-filter-PII-multi) (open source, by Fastino, Apache-2.0). It's downloaded once during setup (about 1.2 GB) and then runs offline on your Mac's own processor. Scans and photos are read with Apple Vision, built into macOS; faces are found with YuNet (OpenCV); numbers like SSNs and bank accounts are caught by pattern rules. After setup, nothing needs the internet, and that's the whole point of the tool.
+
 Formerly called RedactLocal: on first start it moves your existing presets, restore maps and downloaded models over.
 
 ## Quick start
@@ -15,7 +17,7 @@ Formerly called RedactLocal: on first start it moves your existing presets, rest
 2. **Drag `Redact Your Docs.app`** into your Applications folder and open it.
 3. **The first time only:** if your Mac says it can't check the app, click **Done**, then open
    **System Settings → Privacy & Security** and click **Open Anyway**.
-4. **Wait for the one-time setup** (about 5–20 minutes; it downloads about 1.5 GB once). Your browser then opens the page.
+4. **Wait for the one-time setup** (about 5–20 minutes; it downloads the local AI model and tools, about 1.5 GB, once). Your browser then opens the page.
 5. **Drop a file → Redact → copy it to your AI → paste the answer into Restore.** Click **Quit** when you're done.
 
 Step-by-step with pictures: [QUICKSTART.md](QUICKSTART.md). Note for your AI chat: [PASTE-INTO-YOUR-AI.md](PASTE-INTO-YOUR-AI.md).
@@ -24,7 +26,9 @@ Step-by-step with pictures: [QUICKSTART.md](QUICKSTART.md). Note for your AI cha
 
 - **It runs on your Mac.** The page opens at `127.0.0.1`, which means "this computer". It isn't a website, and it
   refuses requests from other sites.
-- **Try it with Wi-Fi off.** After the one-time setup it works offline. Your files are never uploaded by Redact Your Docs.
+- **A local AI model, offline.** The model that finds personal details runs on your Mac, not on a server. Your files are
+  never uploaded by Redact Your Docs.
+- **Try it with Wi-Fi off.** After the one-time setup it works offline.
 - **No account.** No sign-up, no email, no login.
 - **Open source (AGPL-3.0).** All the code is in this repository for anyone to read.
 - **Built in public.** Each download is built by GitHub Actions from this code and published with a SHA-256 checksum

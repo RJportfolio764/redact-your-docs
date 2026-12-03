@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redact Your Docs: remove personal info before using AI</title>
-<meta name="description" content="Remove personal info from documents on your Mac before using AI. Free and open source. Works offline after a one-time setup.">
+<meta name="description" content="Remove personal info from documents on your Mac before using AI. A local AI model does the finding, offline on your device. Free and open source.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#e8e6e0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
@@ -23,8 +23,9 @@
 .hero-grid { display: grid; gap: 40px; align-items: start; }
 @media (min-width: 1024px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; } }
 .hero-kicker { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
-.hero h1 { font-size: clamp(3rem, 7.4vw, 7rem); font-stretch: 106%; font-weight: 640; line-height: .9; letter-spacing: -.055em; word-spacing: .14em; text-transform: uppercase; margin: 0 0 32px; white-space: nowrap; }
-@media (min-width: 1024px) { .hero h1 { font-size: clamp(3rem, 5.6vw, 6.4rem); } }
+.hero-copy { container-type: inline-size; min-width: 0; }
+.hero h1 { font-size: clamp(2.4rem, 15.2cqi, 6.6rem); font-stretch: 106%; font-weight: 640; line-height: .9; letter-spacing: -.055em; word-spacing: .14em; text-transform: uppercase; margin: 0 0 32px; white-space: nowrap; }
+
 .hero h1 .ln { display: block; overflow: clip; padding: .08em 0 .1em; margin: -.08em 0 -.1em; }
 .hero h1 .ln > span { display: inline-block; }
 .hero h1 sup { font-family: var(--mono); font-size: .13em; font-weight: 500; letter-spacing: 0; vertical-align: top; position: relative; top: .7em; margin-left: .35em; color: var(--muted); text-transform: none; }
@@ -38,6 +39,7 @@
 .js .is-in .strike .bar b { opacity: 1; }
 .about { display: grid; gap: 14px; max-width: 34rem; }
 .about .lede { font-size: 1.14rem; line-height: 1.55; color: var(--ink-2); margin: 0; }
+.about .lede-2 { font-size: 1rem; line-height: 1.55; color: var(--ink-2); margin: 0; padding-left: 14px; border-left: 3px solid var(--hi); }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 10px; }
 .guide-link { font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
 .guide-link:hover { border-bottom-color: var(--ink); }
@@ -177,6 +179,19 @@
 .dg .on-dark { fill: var(--sheet); }
 .dg .val { font: 600 22px var(--display); font-stretch: 112%; letter-spacing: -.02em; fill: var(--ink); }
 .dg .zero { fill: var(--hi); stroke: var(--ink); stroke-width: 1; }
+
+
+/* ================= LOCAL MODELS (night) ================= */
+.models { display: grid; gap: 10px; }
+@media (min-width: 900px) { .models { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+.model { border: 1px solid var(--night-line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.model h3 { font-family: var(--display); font-stretch: 110%; font-weight: 600; font-size: 1.5rem; letter-spacing: -.03em; margin: 0; color: var(--on-night); }
+.model p { margin: 0; color: var(--on-night-muted); font-size: .95rem; line-height: 1.55; }
+.model .label { margin: 0; color: var(--on-night-muted); }
+.model-main { background: var(--hi); border-color: var(--hi); }
+.model-main h3, .model-main p, .model-main .label { color: #111110; }
+.model-main .spec { font-family: var(--mono); font-size: .74rem; letter-spacing: .02em; color: #3b3a36; margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(17,17,16,.2); }
+.models-note { margin: 28px 0 0; max-width: 80ch; color: var(--on-night-muted); font-size: .95rem; }
 
 /* ================= HANDLES ================= */
 .handles { display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
@@ -329,6 +344,7 @@
     <a class="brand" href="#top" aria-label="Redact Your Docs, back to top"><img src="favicon.svg" alt="" width="26" height="26"><span>Redact Your Docs</span></a>
     <nav class="nav" aria-label="Sections">
       <a href="#how">How it works</a>
+      <a href="#local">Local AI</a>
       <a href="#trust">Privacy</a>
       <a href="#install">Install</a>
       <a href="guide.html">Guide</a>
@@ -354,6 +370,7 @@
           <div class="about">
             <span class="label">(About)</span>
             <p class="lede">Want ChatGPT, Claude or Gemini to explain a tax form, bank statement, contract or medical bill? Redact Your Docs swaps names, Social Security numbers, account numbers and other personal details for placeholders first, on your own computer. When the AI answers, it puts the real names back.</p>
+            <p class="lede-2">It finds them with <strong>an AI model that runs on your Mac</strong>, downloaded once during setup. After that, everything happens <strong>offline, on your device</strong>. That's the whole point.</p>
             <div class="cta-row">
               <a class="btn btn-primary btn-big" href="#download" data-link="download">Download for Mac <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13"/><path d="m6 12 6 6 6-6"/></svg></span></a>
               <a class="guide-link" href="guide.html">Step-by-step guide with pictures <span aria-hidden="true">→</span></a>
@@ -361,6 +378,7 @@
             <ul class="trust-line" aria-label="At a glance">
               <li>No account</li>
               <li>Nothing to upload to</li>
+              <li class="yes">Local AI model, runs offline</li>
               <li class="yes">Works with Wi-Fi off after setup</li>
             </ul>
           </div>
@@ -415,7 +433,7 @@
     <video class="wave" data-src="media/wave.mp4" poster="media/wave-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="wrap">
       <p class="say" data-say>Your AI can read the W-2 for <span class="pii" data-tok="[PERSON_1]"><span class="real-v">John Q. Public</span><span class="tokv" aria-hidden="true">[PERSON_1]</span></span>, SSN <span class="pii" data-tok="[SSN_1]"><span class="real-v">536-22-1234</span><span class="tokv" aria-hidden="true">[SSN_1]</span></span>, at <span class="pii" data-tok="[ORG_1]"><span class="real-v">Acme Widgets</span><span class="tokv" aria-hidden="true">[ORG_1]</span></span>. It doesn't need to know who he is. So the name comes out first, on your Mac, and goes back in when the answer comes home.</p>
-      <p class="sub">Placeholders go out. Real names come back. <em>Everything in between happens on your Mac.</em></p>
+      <p class="sub">Placeholders go out. Real names come back. <em>The AI model that finds them runs on your Mac, offline.</em></p>
     </div>
     <div class="stage-meter" aria-hidden="true"><span>Redacting</span><i></i><span class="count" data-count>0 / 3</span></div>
     </div>
@@ -426,7 +444,7 @@
       <div class="section-head rv">
         <span class="eyebrow">How it works</span>
         <h2 id="how-title">Three steps, all on your Mac</h2>
-        <p>The page opens in your browser, but it runs on your own computer. Nothing is uploaded by Redact Your Docs, and there's no account.</p>
+        <p>The page opens in your browser, but it runs on your own computer, with a local AI model doing the finding. Nothing is uploaded by Redact Your Docs, and there's no account.</p>
       </div>
       <ol class="steps rv">
         <li>
@@ -435,7 +453,7 @@
         </li>
         <li>
           <h3>Check, then redact</h3>
-          <p>It shows what it found. Untick anything that's fine to keep, or draw a box over something it missed, then click <span class="ui">Redact everything found</span>. It double-checks its own output before handing it to you.</p>
+          <p>A local AI model on your Mac finds names, companies and addresses; built-in rules catch numbers like SSNs and bank accounts. It shows what it found. Untick anything that's fine to keep, or draw a box over something it missed, then click <span class="ui">Redact everything found</span>. It double-checks its own output before handing it to you.</p>
         </li>
         <li>
           <h3>Ask your AI, then Restore</h3>
@@ -526,7 +544,7 @@
           <div class="dg-scroll" role="img" aria-labelledby="dg-flow-title dg-flow-desc">
             <svg class="dg" viewBox="0 0 960 472" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <title id="dg-flow-title">What stays on your Mac</title>
-              <desc id="dg-flow-desc">Your document goes into Redact Your Docs on your Mac. Only text with placeholders goes to the AI chat. The AI's answer comes back to Restore on your Mac. The real values are saved on your Mac and never sent.</desc>
+              <desc id="dg-flow-desc">Your document goes into Redact Your Docs, whose AI model runs on your Mac. Only text with placeholders goes to the AI chat. The AI's answer comes back to Restore on your Mac. The real values are saved on your Mac and never sent.</desc>
               <defs>
                 <pattern id="dg-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" class="dots"/></pattern>
                 <marker id="dg-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="mk"/></marker>
@@ -572,7 +590,7 @@
                 <rect x="288" y="178" width="34" height="13" rx="2" class="tag" stroke="#111110"/>
                 <text x="305" y="187.5" text-anchor="middle" class="tag-t">APP</text>
                 <text x="380" y="214" text-anchor="middle" class="name">Redact Your Docs</text>
-                <text x="380" y="232" text-anchor="middle" class="sub">127.0.0.1 · redact + restore</text>
+                <text x="380" y="232" text-anchor="middle" class="sub">local AI model · offline</text>
               </g>
 
               <!-- Node: restore key (store) -->
@@ -605,7 +623,7 @@
           <div class="dg-scroll" role="img" aria-labelledby="dg-dl-title dg-dl-desc">
             <svg class="dg" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <title id="dg-dl-title">What the internet is used for</title>
-              <desc id="dg-dl-desc">First-time setup downloads about 1.5 gigabytes once: the name-finding model, about 1.15 gigabytes, the app's building blocks, about 0.35, and Python with its installer, under 0.05. Every launch after that downloads nothing.</desc>
+              <desc id="dg-dl-desc">First-time setup downloads about 1.5 gigabytes once: the local AI model GLiNER2 PII, about 1.15 gigabytes, the app's building blocks, about 0.35, and Python with its installer, under 0.05. Every launch after that downloads nothing.</desc>
               <rect width="960" height="300" class="paper"/>
               <text x="40" y="52" class="axis">FIRST-TIME SETUP · ONCE</text>
               <text x="920" y="52" text-anchor="end" class="val">≈ 1.5 GB</text>
@@ -613,7 +631,7 @@
               <rect x="40" y="68" width="546" height="56" class="seg-1"/>
               <rect x="588" y="68" width="166" height="56" class="seg-2"/>
               <rect x="756" y="68" width="24" height="56" class="seg-3"/>
-              <text x="56" y="101" class="seg-t on-dark">Name-finding model · 1.15 GB</text>
+              <text x="56" y="101" class="seg-t on-dark">Local AI model (GLiNER2 PII) · 1.15 GB</text>
               <text x="604" y="101" class="seg-t on-dark">Building blocks · 0.35</text>
               <line x1="768" y1="128" x2="768" y2="144" class="rule"/>
               <text x="768" y="158" text-anchor="middle" class="axis">PYTHON · &lt;0.05</text>
@@ -625,9 +643,44 @@
               <text x="56" y="265" class="lg">Nothing downloaded. Your documents are never part of any download or upload.</text>
             </svg>
           </div>
-          <figcaption><strong>The internet is only for setup.</strong> Sizes measured on a test install and rounded. Installing a newer version may download updated parts.</figcaption>
+          <figcaption><strong>The internet is only for setup.</strong> The AI model is downloaded once, then it runs offline on your Mac. Sizes measured on a test install and rounded. Installing a newer version may download updated parts.</figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+
+  <section id="local" class="night" aria-labelledby="local-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <span class="eyebrow">What runs on your Mac</span>
+        <h2 id="local-title">A local AI model. Offline. On your device.</h2>
+        <p>That's the goal of this tool: your documents are read, checked and redacted on your own computer, never on someone else's. The internet is only used once, to download these parts during setup.</p>
+      </div>
+      <div class="models rv">
+        <div class="model model-main">
+          <span class="label">Finds names, companies, addresses</span>
+          <h3>GLiNER2 PII</h3>
+          <p>An open-source AI model made by Fastino for finding personal information, in 7 languages. Downloaded once from Hugging Face (about 1.2 GB), then it runs on your Mac's own processor, with the internet off.</p>
+          <p class="spec">fastino/gliner2-privacy-filter-PII-multi · Apache-2.0 license · pinned version</p>
+        </div>
+        <div class="model">
+          <span class="label">Reads text in scans and photos</span>
+          <h3>Apple Vision</h3>
+          <p>The text reader built into macOS. Nothing extra to download, and it never leaves your Mac.</p>
+        </div>
+        <div class="model">
+          <span class="label">Finds faces in photos</span>
+          <h3>YuNet</h3>
+          <p>A tiny open-source face detector from the OpenCV project (MIT license), checked against a fixed fingerprint when it's downloaded.</p>
+        </div>
+        <div class="model">
+          <span class="label">Catches numbers and IDs</span>
+          <h3>Built-in rules</h3>
+          <p>Social Security, tax ID, bank, routing, card and phone numbers are caught by pattern rules with checksums. No model needed.</p>
+        </div>
+      </div>
+      <p class="models-note rv">Optional, off by default: an extra-careful "deep scan" with a local language model through the free Ollama app, also on your Mac. Redact Your Docs never sends your documents to an AI service; you choose what to paste into one, after it's cleaned.</p>
     </div>
   </section>
 
@@ -696,7 +749,7 @@
           </div>
           <div class="tcard tc-dark">
             <div class="big sm">Setup only</div>
-            <div><h3>The internet is for setup</h3><p>First-time setup downloads the tools it needs (about 1.5 GB). Your files aren't involved, and nothing is sent about them.</p></div>
+            <div><h3>The internet is for setup</h3><p>First-time setup downloads the local AI model and tools (about 1.5 GB). After that it works offline. Your files aren't involved, and nothing is sent about them.</p></div>
           </div>
         </div>
       </div>
@@ -776,7 +829,7 @@
               <li>A small message says it's setting itself up. Click <span class="ui">OK</span>.</li>
               <li>No window and no Dock icon appear. That's normal: it works quietly in the background.</li>
               <li>If your Mac asks, allow notifications. They show each step.</li>
-              <li>Don't open the app again while it works. It downloads about 1.5 GB once, so it can take up to 20 minutes, depending on your internet.</li>
+              <li>Don't open the app again while it works. It downloads the local AI model and tools (about 1.5 GB) once, so it can take up to 20 minutes, depending on your internet.</li>
               <li>When it's ready, your browser opens by itself and shows the Redact Your Docs page.</li>
             </ol>
           </div>
@@ -828,8 +881,12 @@
           <div class="answer"><p>Your Mac shows it for every app that isn't distributed through Apple's paid developer program, so macOS can't confirm who made it. Nothing has run yet. Click Done, then open System Settings → Privacy &amp; Security and click Open Anyway. You only do this once. <a href="#security-warning">See the pictures</a>.</p></div>
         </details>
         <details>
+          <summary>Does it use AI? Is my document sent to an AI to be redacted?</summary>
+          <div class="answer"><p>It uses AI, but a local one. The model that finds names, companies and addresses is <strong>GLiNER2 PII</strong>, an open-source model by Fastino. It's downloaded once during setup and then runs on your Mac's own processor, offline. Your document is never sent to an AI service to be redacted.</p><p>Scans and photos are read with Apple Vision, built into macOS. The only time your text reaches an AI chat is when you paste the cleaned version into one yourself.</p></div>
+        </details>
+        <details>
           <summary>Does it work offline?</summary>
-          <div class="answer"><p>Yes, after the one-time setup. Setup needs the internet to download its tools and the detection model. After that, try it with Wi-Fi off.</p></div>
+          <div class="answer"><p>Yes, after the one-time setup. That's the goal of the tool: everything happens offline, on your device. Setup needs the internet once, to download the local AI model and tools. After that, try it with Wi-Fi off.</p></div>
         </details>
         <details>
           <summary>What does the AI actually see?</summary>
@@ -857,7 +914,7 @@
         </details>
         <details>
           <summary>How big is it? How long does setup take?</summary>
-          <div class="answer"><p>Setup downloads about 1.5 GB once and takes about 5–20 minutes, depending on your internet. Leave about 4 GB of free disk space. After that it starts in seconds.</p></div>
+          <div class="answer"><p>Setup downloads about 1.5 GB once (mostly the local AI model) and takes about 5–20 minutes, depending on your internet. Leave about 4 GB of free disk space. After that it starts in seconds.</p></div>
         </details>
         <details>
           <summary>How do I uninstall it?</summary>
@@ -889,7 +946,7 @@
         </div>
         <div>
           <h3>For tech-savvy people</h3>
-          <p>License: free software under the GNU AGPL-3.0. <a href="#download" data-link="source">Source code on GitHub</a>. Each download is built by GitHub from the published code and comes with a SHA-256 checksum. <a href="#download" data-link="releases">All releases and checksums</a>.</p>
+          <p>Local models: GLiNER2 PII (fastino/gliner2-privacy-filter-PII-multi, Apache-2.0, pinned revision), YuNet (OpenCV, MIT), Apple Vision OCR. The app server listens on 127.0.0.1 only. License: free software under the GNU AGPL-3.0. <a href="#download" data-link="source">Source code on GitHub</a>. Each download is built by GitHub from the published code and comes with a SHA-256 checksum. <a href="#download" data-link="releases">All releases and checksums</a>.</p>
         </div>
       </div>
     </div>

@@ -61,10 +61,10 @@ function StatusBadge({ health }: { health: Health | null }) {
       <details className="statusdetails">
         <summary className="small muted">Details</summary>
         <div className="statuspanel card small" role="status">
-          <div><strong>Everything runs on this Mac.</strong> The page talks only to 127.0.0.1; nothing is uploaded.</div>
+          <div><strong>Everything runs on this Mac, offline.</strong> Names, companies and addresses are found by GLiNER2 PII, a local AI model that runs on this Mac. The page talks only to 127.0.0.1; nothing is uploaded.</div>
           <dl>
-            <dt>Text in scans (OCR)</dt><dd>{ocr}</dd>
-            <dt>Name finder (ML model)</dt><dd>{names}</dd>
+            <dt>Text in scans (Apple Vision, on this Mac)</dt><dd>{ocr}</dd>
+            <dt>Name finder (local AI model: GLiNER2 PII)</dt><dd>{names}</dd>
             <dt>Deep scan</dt><dd>{deep}</dd>
             <dt>Version</dt><dd>{health.version}</dd>
           </dl>

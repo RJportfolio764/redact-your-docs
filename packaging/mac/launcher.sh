@@ -269,7 +269,7 @@ if [ -n "$NEED_SYNC$NEED_MODELS" ]; then
     if [ -n "$_kb" ] && [ "$_kb" -lt 4000000 ]; then
       fail "Redact Your Docs needs about 4 GB of free disk space to set itself up the first time. Free up some space, then open Redact Your Docs again."
     fi
-    inform "Redact Your Docs is setting itself up. This happens only the first time: it downloads about 1.5 GB and can take up to 20 minutes.
+    inform "Redact Your Docs is setting itself up. This happens only the first time: it downloads a local AI model and its tools (about 1.5 GB) and can take up to 20 minutes. After that, everything runs offline on this Mac.
 
 No window and no Dock icon appear while it works — that's normal. If your Mac asks, allow notifications. Don't open the app again.
 
@@ -312,7 +312,7 @@ if [ -n "$NEED_MODELS" ]; then
   if [ -f "$MODELS_STAMP" ]; then
     notify "Checking the detection models…"
   else
-    notify "Step 4 of 4: downloading the detection models (about 1.2 GB)…"
+    notify "Step 4 of 4: downloading the local AI model, GLiNER2 PII (about 1.2 GB)…"
   fi
   REDACTYOURDOCS_CACHE="$CACHE" "$VENV/bin/python" -m redactyourdocs.setup_models >>"$SETUP_LOG" 2>&1 \
     || fail "Redact Your Docs could not download its detection models.

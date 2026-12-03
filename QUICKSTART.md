@@ -4,6 +4,8 @@ Redact Your Docs takes personal details (names, Social Security numbers, account
 document **on your own Mac**, so you can ask ChatGPT, Claude or Gemini about it. When the AI answers, the app puts the
 real names back in. It's free, there's no account, and your files are never uploaded.
 
+**Everything happens on your device.** Names, companies and addresses are found by a local AI model, [GLiNER2 PII](https://huggingface.co/fastino/gliner2-privacy-filter-PII-multi) (open source, by Fastino, Apache-2.0). It's downloaded once during setup (about 1.2 GB) and then runs offline on your Mac's own processor. Scans and photos are read with Apple Vision, built into macOS; faces are found with YuNet (OpenCV); numbers like SSNs and bank accounts are caught by pattern rules. After setup, nothing needs the internet, and that's the whole point of the tool.
+
 **Total time:** a few minutes of clicking, then about 5–20 minutes of waiting, once. After that, about 1 minute per document.
 
 **Prefer pictures?** The same guide, with a picture of every screen (including the Mac's security warning), is on the
@@ -69,7 +71,7 @@ You only do this once. From now on it opens with a normal double-click.
 1. **One small message** appears: Redact Your Docs is setting itself up. Click **OK**.
 2. **No window and no Dock icon appear. That's normal.** It works quietly in the background.
 3. **If your Mac asks, allow notifications.** They show each step (*Step 1 of 4* … *Step 4 of 4*).
-4. **Don't open the app again** while it works. It downloads about 1.5 GB once, so it can take **up to 20 minutes**, depending on your internet. You can keep using your Mac. Go get a drink.
+4. **Don't open the app again** while it works. It downloads the local AI model and tools (about 1.5 GB) once, so it can take **up to 20 minutes**, depending on your internet. You can keep using your Mac. Go get a drink.
 5. When it's ready, **your web browser opens by itself** and shows the Redact Your Docs page.
 
 > **Good to know:** the page's address starts with `127.0.0.1`, which means *this computer*. It's not a website on the internet. The badge at the top says **Running on this Mac**.
@@ -241,7 +243,7 @@ Remember: what's **left** in the document (amounts, form names, the rest of the 
 2. **Drag Redact Your Docs** from Applications to the **Trash**.
 3. Optional, to remove everything it downloaded and saved: in Finder, choose **Go → Go to Folder…** (Shift+Cmd+G), paste each line below, press Return, and drag the folder that opens to the Trash:
    - `~/Library/Application Support/Redact Your Docs` (its tools, settings and restore keys)
-   - `~/Library/Caches/redactyourdocs` (the detection model and a cache of the downloaded components, about 2.5 GB)
+   - `~/Library/Caches/redactyourdocs` (the local AI model and a cache of the downloaded components, about 2.5 GB)
    - `~/Library/Logs/Redact Your Docs` (log files; they never contain your documents)
 
 Deleting the first folder also deletes your restore keys, so older AI answers can't be restored after that.
