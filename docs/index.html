@@ -128,6 +128,26 @@
 .steps p { color: var(--ink-2); }
 .demo-video { margin: 64px 0 0; }
 .demo-video video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+
+/* ================= USE CASES ================= */
+.use-cases-grid { display: grid; gap: 14px; }
+@media (min-width: 640px) {
+  .use-cases-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 960px) {
+  .use-cases-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .use-cases-grid > article { grid-column: span 2; }
+  .use-cases-grid > article:nth-last-child(-n + 2) { grid-column: span 3; }
+}
+.use-case { display: flex; flex-direction: column; gap: 12px; }
+.use-case h3 { margin: 0; color: var(--muted); font-size: 1rem; }
+.use-case .case-question { margin: 0 0 4px; color: var(--ink); font-size: 1.35rem; font-weight: 600; line-height: 1.3; }
+.use-case .case-mask { display: grid; gap: 4px; margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-2); }
+.case-mask strong { font-family: var(--mono); font-size: .8rem; font-weight: 500; }
+@media (min-width: 900px) and (max-width: 1023px) {
+  .site-header .nav { gap: 0; }
+  .site-header .nav a { padding-inline: 10px; white-space: nowrap; }
+}
 .demo-video figcaption { margin-top: 10px; font-size: .82rem; color: var(--muted); }
 
 /* ================= BEFORE / AFTER (visual explainer) ================= */
@@ -370,6 +390,7 @@
     <a class="brand" href="#top" aria-label="Redact Your Docs, back to top"><img src="favicon.svg" alt="" width="26" height="26"><span>Redact Your Docs</span></a>
     <nav class="nav" aria-label="Sections">
       <a href="#how">How it works</a>
+      <a href="#use-cases">Use cases</a>
       <a href="#local">Local AI</a>
       <a href="#trust">Privacy</a>
       <a href="#install">Install</a>
@@ -396,7 +417,7 @@
           <p class="strike-note">On your Mac, <strong>before you upload it to an AI site.</strong></p>
           <div class="about">
             <span class="label">(About)</span>
-            <p class="lede">Want ChatGPT, Claude or Gemini to explain a tax form, bank statement or medical bill? First, this free app takes out the names, Social Security numbers and account numbers. Then you paste or upload the clean copy.</p>
+            <p class="lede">Want ChatGPT, Claude, or Gemini to explain a utility bill, tax form, medical bill, or another document without exposing your private information? This free app helps you remove personal details on your Mac before you paste or upload a redacted copy.</p>
             <p class="lede-2">It uses <strong>an AI model that runs on your Mac</strong>. You download it once, at setup. Then it works <strong>with Wi-Fi off</strong>.</p>
             <div class="cta-row">
               <a class="btn btn-primary btn-big" href="#download" data-link="download">Download for Mac <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13"/><path d="m6 12 6 6 6-6"/></svg></span></a>
@@ -483,7 +504,8 @@
           <p>It finds names, addresses, Social Security numbers, bank numbers and more. Untick anything you want to keep. Draw a box over anything it missed. Then click <span class="ui">Redact everything found</span>.</p>
         </li>
         <li>
-          <h3>Ask AI with the clean copy</h3>
+          <h3>Review, then share with AI</h3>
+          <p><strong>Always check the redacted copy before uploading or pasting it.</strong> Make sure every detail you want to keep private has been removed or masked.</p>
           <p>Click <span class="ui">Copy text for AI</span>, then paste it into ChatGPT, Claude or Gemini. A short note at the top explains placeholders like <code>[PERSON_1]</code> to the AI. Or upload the cleaned file instead.</p>
         </li>
       </ol>
@@ -494,6 +516,43 @@
         </video>
         <figcaption>1-minute demo, with captions. Everything shown is invented sample data.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section id="use-cases" aria-labelledby="use-cases-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Use cases</span>
+        <h2 id="use-cases-title">What would you like AI to help with?</h2>
+        <p>Review and redact the personal details first, then ask your question with the redacted copy.</p>
+      </div>
+      <div class="use-cases-grid">
+        <article class="card use-case">
+          <h3>Internet and utility bills</h3>
+          <p class="case-question">“Why did my bill go up this month?”</p>
+          <p class="case-mask"><strong>Review and mask</strong><span>Customer name, service address and account number</span></p>
+        </article>
+        <article class="card use-case">
+          <h3>Tax forms</h3>
+          <p class="case-question">“What do these boxes on my W‑2 mean?”</p>
+          <p class="case-mask"><strong>Review and mask</strong><span>Name, address and Social Security number</span></p>
+        </article>
+        <article class="card use-case">
+          <h3>Medical bills</h3>
+          <p class="case-question">“What are these charges, and what do the billing terms mean?”</p>
+          <p class="case-mask"><strong>Review and mask</strong><span>Patient name, date of birth, patient ID and insurance member ID</span></p>
+        </article>
+        <article class="card use-case">
+          <h3>Bank statements</h3>
+          <p class="case-question">“Can you group these transactions by spending category?”</p>
+          <p class="case-mask"><strong>Review and mask</strong><span>Account and routing numbers, contact details</span></p>
+        </article>
+        <article class="card use-case">
+          <h3>Résumés</h3>
+          <p class="case-question">“Which bullets could I make clearer?”</p>
+          <p class="case-mask"><strong>Review and mask</strong><span>Name, email address and phone number</span></p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -931,8 +990,11 @@
           <div class="answer"><p>Yes, if you want to. You don't need it to use the app. Paste the AI's answer into Restore on your Mac. This works with placeholders like <code>[PERSON_1]</code> and with realistic fake names, but not with masks or plain type names. The list that matches placeholders to real names stays on your Mac.</p></div>
         </details>
         <details>
-          <summary>Is it perfect?</summary>
-          <div class="answer"><p>No. It catches a lot, but no automatic tool catches everything. Use the Review page to check, untick things, or draw a box over anything it missed. Handwriting and very poor scans are the weakest spots.</p></div>
+          <summary>Do I need to review the redacted copy before sharing it?</summary>
+          <div class="answer">
+            <p>Yes. The AI model can miss sensitive details, especially in handwriting or blurry scans. The app checks the output for traces of the details it removed. Always review the exact file or text you plan to share, even if it shows as verified.</p>
+            <p>If anything sensitive remains, open the original file again, mark the missed details on the <span class="ui">Review</span> page, and check the new redacted copy before sharing it.</p>
+          </div>
         </details>
         <details>
           <summary>What files does it handle?</summary>

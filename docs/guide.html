@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="assets/illustrations.css">
 <style>
+html { scroll-behavior: auto; scroll-padding-top: 84px; }
+
 .g-hero { padding: 48px 0 28px; }
 @media (min-width: 720px) { .g-hero { padding: 72px 0 36px; } }
 .g-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.1rem); margin-bottom: .8rem; }
@@ -41,17 +43,17 @@
 .g-layout { display: grid; gap: 32px; padding-bottom: 80px; }
 @media (min-width: 1000px) { .g-layout { grid-template-columns: 230px minmax(0, 1fr); gap: 48px; align-items: start; } }
 .toc { font-size: .93rem; }
-@media (min-width: 1000px) { .toc { position: sticky; top: 88px; max-height: calc(100vh - 110px); overflow: auto; } }
+@media (min-width: 1000px) and (min-height: 850px) { .toc { position: sticky; top: 88px; } }
 .toc details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 14px 10px; }
 .toc summary { cursor: pointer; font-weight: 650; padding: 10px 0; min-height: 44px; display: flex; align-items: center; }
-@media (min-width: 1000px) { .toc details { background: none; border: 0; padding: 0; } .toc summary { pointer-events: none; list-style: none; padding-top: 0; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .76rem; } .toc summary::-webkit-details-marker { display: none; } }
+@media (min-width: 1000px) { .toc details { background: none; border: 0; padding: 0; } .toc summary { list-style: none; padding-top: 0; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .76rem; } .toc summary::-webkit-details-marker { display: none; } }
 .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .toc a { display: flex; gap: 10px; padding: 7px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; line-height: 1.35; }
 .toc a:hover { background: var(--surface-2); color: var(--text); }
 .toc a b { color: var(--accent-ink); font-weight: 700; min-width: 1.4em; }
 
 .g-steps { display: grid; gap: 20px; min-width: 0; }
-.g-step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 20px; scroll-margin-top: 84px; min-width: 0; }
+.g-step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 20px; min-width: 0; }
 @media (min-width: 720px) { .g-step { padding: 30px 32px; } }
 .g-step > h2 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: .9rem; }
 .g-step > h2 .n { font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); flex-basis: 100%; }
@@ -71,7 +73,7 @@
 .shot-strip a { box-shadow: none; }
 .note-box { margin-top: 8px; }
 .note-box summary { cursor: pointer; font-weight: 650; color: var(--accent-ink); min-height: 44px; display: inline-flex; align-items: center; }
-.note-box pre { white-space: pre-wrap; font: .86rem/1.55 var(--mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 8px 0 10px; max-height: 340px; overflow: auto; }
+.note-box pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .86rem/1.55 var(--mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 8px 0 10px; }
 .copy-btn { font-size: .95rem; }
 .copy-btn[data-done] { border-color: var(--accent); }
 .g-step code { font-size: .85em; }
@@ -276,6 +278,7 @@
 
       <section class="g-step" id="step-9" aria-labelledby="s9-title">
         <h2 id="s9-title"><span class="n">Step 9</span>Ask your AI <span class="t">2 minutes</span></h2>
+        <p><strong>Before sharing, review the redacted PDF or copied text.</strong> The AI model can miss sensitive details, so confirm that everything you want to keep private has been removed or masked.</p>
         <ol>
           <li>Open ChatGPT, Claude, Gemini or whichever AI you use.</li>
           <li>Paste the text you copied in Step 8 (<kbd>Cmd</kbd>+<kbd>V</kbd>), or attach the <code>.redacted.pdf</code>.</li>
