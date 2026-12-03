@@ -53,6 +53,25 @@ def _rank(f: Finding) -> tuple[int, float, int]:
     return (f.specificity(), f.score, len(f.text))
 
 
+def _stitch(hi: Finding, lo: Finding, span: tuple[int, int]) -> str | None:
+    """Text of the union of two overlapping spans in the same text unit, rebuilt from both findings' texts.
+
+    Keeping only the longer text would drop the part that only the other finding covered (e.g. "1234 Elm" when
+    "1234 Elm Street Apt 5B" overlaps "Street Apt 5B, Springfield"), and that part would then never be redacted.
+    """
+    start, end = span
+    chars: list[str | None] = [None] * (end - start)
+    for f in (lo, hi):  # hi last, so it wins if the two ever disagree
+        s0 = f.span[0] - start
+        if len(f.text) != f.span[1] - f.span[0]:
+            return None  # text was normalised; offsets cannot be trusted
+        for i, ch in enumerate(f.text):
+            chars[s0 + i] = ch
+    if any(c is None for c in chars):
+        return None
+    return "".join(chars)  # type: ignore[arg-type]
+
+
 def _union(f: Finding, g: Finding) -> Finding:
     """Keep the higher-ranked finding, extend it with the other's geometry/sources."""
     hi, lo = (f, g) if _rank(f) >= _rank(g) else (g, f)
@@ -68,9 +87,10 @@ def _union(f: Finding, g: Finding) -> Finding:
             if not merged:
                 boxes.append(b)
     span = hi.span
-    if hi.span and lo.span:
-        span = (min(hi.span[0], lo.span[0]), max(hi.span[1], lo.span[1]))
     text = hi.text if len(hi.text) >= len(lo.text) else lo.text
+    if hi.span and lo.span and hi.location == lo.location:
+        span = (min(hi.span[0], lo.span[0]), max(hi.span[1], lo.span[1]))
+        text = _stitch(hi, lo, span) or text
     return Finding(id=hi.id, type=hi.type, category=hi.category, text=text, score=max(hi.score, lo.score),
                    sources=list(dict.fromkeys(hi.sources + lo.sources)), page=hi.page, boxes=boxes, span=span,
                    location=hi.location, enabled=hi.enabled and lo.enabled,
