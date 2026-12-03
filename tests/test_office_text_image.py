@@ -35,7 +35,7 @@ def test_docx(office, tmp_path):
     assert "536-22-1234" in found and "john.public@example.com" in found
     assert "212-555-0142" in found              # inside a tracked insertion (accepted)
     assert "000123456789" in found and "021000021" in found
-    assert any("Elm Street" in t for t in found)
+    assert any("Elm Street" in t for t in found), sorted((f.text, str(f.type), f.location, f.enabled) for f in plan.findings)
     assert any(f.location and f.location.startswith("header") for f in plan.findings)
     out = tmp_path / "payroll.redacted.docx"
     plan, md = apply_docx(d / "payroll.docx", out, plan, OPTS, PseudonymMap())
