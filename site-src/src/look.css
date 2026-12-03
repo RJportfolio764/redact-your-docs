@@ -1,0 +1,66 @@
+/* Redact Your Docs' own look (ui/src/styles.css), mapped onto the Stageshow tokens,
+   so the illustrations read as this app: blue primary, warm light grays, 9–12px radii. */
+
+.ryd-look .ss-stage {
+  --ss-accent: #1f6feb;
+  --ss-accent-2: #1f6feb;
+  --ss-accent-soft: rgba(31, 111, 235, 0.12);
+  --ss-accent-text: #1a5fd0;
+  --ss-canvas: #f7f7f5;
+  --ss-surface: #ffffff;
+  --ss-chrome: #ffffff;
+  --ss-text-strong: #1b1b1f;
+  --ss-text: #6b6b73;
+  --ss-text-faint: #8d8d95;
+  --ss-line: #e4e3de;
+  --ss-line-faint: #eeede9;
+  --ss-success: #1a7f37;
+  --ss-success-text: #1a7f37;
+  --ss-success-soft: #e7f3ec;
+  --ss-danger: #cf222e;
+  --ss-danger-soft: rgba(207, 34, 46, 0.14);
+  --ss-danger-text: #b4202a;
+  --ss-well: #efebe2;
+  --ss-radius-md: 9px;
+  --ss-radius-lg: 12px;
+  --ss-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Redaction tokens: the app's black boxes with a white label */
+  --ryd-tok: #17191b;
+  --ryd-on-tok: #ffffff;
+  --ryd-found: rgba(207, 34, 46, 0.13);
+  --ryd-found-edge: rgba(207, 34, 46, 0.5);
+  --ryd-back: #e2f1e8;
+}
+
+.ryd-look .ss-stage[data-theme="dark"] {
+  --ss-accent: #4c8dff;
+  --ss-accent-2: #4c8dff;
+  --ss-accent-soft: rgba(76, 141, 255, 0.18);
+  --ss-accent-text: #8ab4ff;
+  --ss-canvas: #141417;
+  --ss-surface: #1d1d22;
+  --ss-chrome: #1d1d22;
+  --ss-raised: #26262d;
+  --ss-text-strong: #ececf1;
+  --ss-text: #a3a3ae;
+  --ss-text-faint: #85858f;
+  --ss-line: #34343c;
+  --ss-line-faint: #2a2a31;
+  --ss-success: #3fb950;
+  --ss-success-text: #56c96a;
+  --ss-success-soft: #18301f;
+  --ss-danger-soft: rgba(255, 107, 107, 0.18);
+  --ss-well: #1b1e1c;
+  --ryd-tok: #000000;
+  --ryd-on-tok: #f2f2f2;
+  --ryd-found: rgba(255, 107, 107, 0.18);
+  --ryd-found-edge: rgba(255, 107, 107, 0.6);
+  --ryd-back: #1d3a27;
+}
+
+/* The stage is the page's own ground: a soft desktop tint with round corners. */
+.ryd-look .ss-stage {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--ss-well);
+}

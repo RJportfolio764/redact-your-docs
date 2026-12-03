@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template for Redact Your Docs.app/Contents/Info.plist; build_app.sh replaces @VERSION@ with the pyproject version. -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Redact Your Docs</string>
+	<key>CFBundleExecutable</key>
+	<string>RedactYourDocs</string>
+	<key>CFBundleIconFile</key>
+	<string>RedactYourDocs</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.redactyourdocs</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Redact Your Docs</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@VERSION@</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSArchitecturePriority</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<!-- PyTorch publishes macOS wheels for Apple silicon on macOS 14+ only. -->
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<!-- The launcher is a shell script: no Dock icon or menu bar; it talks to the user through notifications and
+	     dialogs, and the UI runs in the browser. -->
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>AGPL-3.0-or-later</string>
+</dict>
+</plist>

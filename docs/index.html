@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redact Your Docs: remove personal info before using AI</title>
+<meta name="description" content="Remove personal info from documents on your Mac before using AI. Free and open source. Works offline after a one-time setup.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e8e6e0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<!-- Optional: set to "owner/repo" if this page is served from a custom domain instead of <owner>.github.io/<repo>/ -->
+<meta name="ryd-repo" content="">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="assets/illustrations.css">
+<style>
+/* ================= HERO (paper) ================= */
+.hero { position: relative; padding: 40px 0 0; overflow: clip; }
+@media (min-width: 1024px) { .hero { padding: 56px 0 0; } }
+.hero-grid { display: grid; gap: 40px; align-items: start; }
+@media (min-width: 1024px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; } }
+.hero-kicker { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 18px; }
+.hero h1 { font-size: clamp(3rem, 7.4vw, 7rem); font-stretch: 106%; font-weight: 640; line-height: .9; letter-spacing: -.055em; word-spacing: .14em; text-transform: uppercase; margin: 0 0 32px; white-space: nowrap; }
+@media (min-width: 1024px) { .hero h1 { font-size: clamp(3rem, 5.6vw, 6.4rem); } }
+.hero h1 .ln { display: block; overflow: clip; padding: .08em 0 .1em; margin: -.08em 0 -.1em; }
+.hero h1 .ln > span { display: inline-block; }
+.hero h1 sup { font-family: var(--mono); font-size: .13em; font-weight: 500; letter-spacing: 0; vertical-align: top; position: relative; top: .7em; margin-left: .35em; color: var(--muted); text-transform: none; }
+/* the struck word */
+.strike { position: relative; display: inline-block; }
+.strike .bar { position: absolute; left: -.04em; right: -.04em; top: .06em; bottom: .02em; background: #0b0b0a; box-shadow: inset 0 0 0 1px var(--tok-edge); transform-origin: left center; transform: scaleX(1); display: grid; place-items: center; }
+.strike .bar b { font-family: var(--mono); font-weight: 500; font-size: max(.14em, 10px); letter-spacing: .04em; color: #f1efe9; text-transform: none; opacity: 1; }
+.js .strike .bar { transform: scaleX(0); }
+.js .strike .bar b { opacity: 0; transition: opacity .4s .9s; }
+.js .is-in .strike .bar { transform: scaleX(1); transition: transform .9s cubic-bezier(.7, 0, .2, 1) .55s; }
+.js .is-in .strike .bar b { opacity: 1; }
+.about { display: grid; gap: 14px; max-width: 34rem; }
+.about .lede { font-size: 1.14rem; line-height: 1.55; color: var(--ink-2); margin: 0; }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 10px; }
+.guide-link { font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
+.guide-link:hover { border-bottom-color: var(--ink); }
+.trust-line { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.trust-line li::before { content: "✕ "; color: var(--ink); }
+.trust-line li.yes::before { content: "✓ "; }
+/* the product "photo": the stageshow illustration */
+.demo-fig { margin: 0; position: relative; }
+.demo-fig .hero-mount { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--sheet); }
+.demo-fig .hero-mount img { display: block; width: 100%; height: auto; }
+.demo-cap { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; margin-top: 12px; }
+.demo-cap p { margin: 0; font-size: .82rem; color: var(--ink-2); max-width: 46ch; background: color-mix(in srgb, var(--paper) 88%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 8px 12px; border-radius: 6px; }
+.pause { background: color-mix(in srgb, var(--paper) 88%, transparent) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.pause { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); font: 500 .8rem var(--sans); cursor: pointer; flex: none; }
+.pause svg { width: 12px; height: 12px; }
+@media (prefers-reduced-motion: reduce) { .pause { display: none !important; } }
+/* stats frame (from the Orvante frame) */
+.frame { margin-top: 48px; display: grid; gap: 8px; padding: 8px; background: color-mix(in srgb, var(--ink) 7%, var(--paper)); border-radius: 12px; }
+@media (min-width: 760px) { .frame { grid-template-columns: 1.15fr 1fr 1fr; } }
+.frame > div { border-radius: 8px; padding: 20px 22px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.fr-dark { background: var(--ink); color: var(--paper-2); }
+.fr-dark .label { color: color-mix(in srgb, var(--paper-2) 60%, transparent); margin: 0; }
+.fr-light { background: var(--sheet); }
+.fr-light .label { margin: 0; }
+.big { font-family: var(--display); font-stretch: 112%; font-weight: 600; font-size: clamp(2.2rem, 4vw, 3rem); letter-spacing: -.05em; line-height: .9; }
+.frame p { margin: 0; font-size: .92rem; }
+.frame ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; }
+.frame .ui { white-space: nowrap; }
+.formerly { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; margin: 14px 0 0; }
+
+/* ================= BAND ================= */
+.band { background: var(--night); color: var(--on-night); border-bottom: 1px solid var(--night-line); margin-top: 56px; }
+.band .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 92px; gap: 16px; font-size: .78rem; }
+.band .r { text-align: right; color: var(--on-night-muted); }
+.band .c { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--on-night); }
+.band .c i { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--on-night); color: var(--night); font-style: normal; }
+.band .l span { color: var(--on-night-muted); }
+@media (max-width: 640px) { .band .l, .band .r { display: none; } .band .wrap { grid-template-columns: 1fr; justify-items: center; } }
+
+/* ================= STATEMENT (night) ================= */
+.statement { padding: 120px 0 140px; }
+@media (min-width: 900px) { .statement { padding: 170px 0 210px; } }
+.statement p.say { max-width: 24ch; margin: 0 auto; text-align: center; font-family: var(--display); font-stretch: 100%; font-weight: 500; font-size: clamp(1.9rem, 4.4vw, 3.5rem); line-height: 1.22; letter-spacing: -.03em; color: var(--on-night); }
+.js .say .w { color: #6f6c66; transition: color .35s; }
+.js .say .w.on { color: var(--on-night); }
+.say .pii { position: relative; display: inline-block; white-space: nowrap; }
+.say .pii .real-v { transition: opacity .25s .25s; }
+.say .pii .tokv { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: .42em; font-weight: 500; letter-spacing: .02em; color: var(--night); opacity: 0; transition: opacity .25s .45s; }
+.say .pii::after { content: ""; position: absolute; left: -.06em; right: -.06em; top: .12em; bottom: .06em; background: var(--hi); transform: scaleX(0); transform-origin: left; transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
+.say .pii.red::after { transform: scaleX(1); }
+.say .pii.red .real-v { opacity: 0; }
+.say .pii.red .tokv { opacity: 1; z-index: 1; }
+.statement .sub { text-align: center; margin: 72px auto 0; max-width: 36ch; font-size: clamp(1.1rem, 1.6vw, 1.4rem); line-height: 1.45; color: var(--on-night); }
+.statement .sub em { font-style: normal; color: var(--on-night-muted); }
+
+/* ================= STEPS ================= */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; border-top: 1px solid var(--line-strong); counter-reset: s; }
+@media (min-width: 900px) { .steps { grid-template-columns: 1.1fr 1fr .95fr; } }
+.steps li { padding: 28px 0 32px; border-bottom: 1px solid var(--line-strong); counter-increment: s; }
+@media (min-width: 900px) { .steps li { padding: 32px 32px 36px; border-bottom: 0; border-left: 1px solid var(--line-strong); } .steps li:first-child { border-left: 0; padding-left: 0; } }
+.steps li::before { content: "0" counter(s); display: block; font-family: var(--display); font-stretch: 125%; font-weight: 300; font-size: 4.2rem; line-height: 1; letter-spacing: -.04em; margin-bottom: 26px; }
+.steps h3 { font-size: 1.3rem; }
+.steps p { color: var(--ink-2); }
+.demo-video { margin: 64px 0 0; }
+.demo-video video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+.demo-video figcaption { margin-top: 10px; font-size: .82rem; color: var(--muted); }
+
+/* ================= BEFORE / AFTER (visual explainer) ================= */
+.compare { display: grid; gap: 20px; align-items: stretch; margin: 0; }
+@media (min-width: 960px) { .compare { grid-template-columns: 1fr 72px 1fr; gap: 0; } }
+.doc { background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; padding: 26px 28px 22px; position: relative; }
+.doc::after { content: ""; position: absolute; right: 0; top: 0; width: 22px; height: 22px; background: linear-gradient(225deg, var(--paper) 50%, color-mix(in srgb, var(--ink) 10%, var(--sheet)) 50%); }
+.doc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; margin-bottom: 4px; border-bottom: 2px solid var(--ink); }
+.doc-head strong { font-family: var(--display); font-stretch: 112%; font-weight: 650; font-size: 1.05rem; letter-spacing: -.01em; }
+.doc-head .label { margin: 0; }
+.w2 { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.w2 th { text-align: left; font-weight: 400; color: var(--muted); padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); width: 52%; font-size: .86rem; }
+.w2 td { padding: 11px 0; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: .88rem; }
+.w2 tr:last-child th, .w2 tr:last-child td { border-bottom: 0; }
+.mid { display: grid; place-items: center; }
+.mid span { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+@media (min-width: 960px) { .mid span { writing-mode: horizontal-tb; flex-direction: column; } }
+.mid svg { width: 26px; height: 26px; color: var(--ink); }
+@media (max-width: 959px) { .mid svg { transform: rotate(90deg); } }
+.restore { display: grid; gap: 20px; margin-top: 28px; }
+@media (min-width: 960px) { .restore { grid-template-columns: 1fr 72px 1fr; gap: 0; } }
+.bubble { border: 1px solid var(--line-strong); border-radius: 4px; padding: 20px 24px; }
+.bubble.yours { background: var(--sheet); border-color: var(--line); }
+.bubble .label { margin-bottom: .6rem; }
+.bubble p { margin: 0; font-size: 1.02rem; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; font-size: .86rem; color: var(--muted); }
+.legend-row > span { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ================= DIAGRAMS (diagram-design) ================= */
+.dg-wrap { display: grid; gap: 64px; }
+.dg-fig { margin: 0; min-width: 0; }
+.dg-wrap > * { min-width: 0; }
+.swipe { display: none; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+@media (max-width: 800px) { .swipe { display: block; } }
+.dg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); }
+.dg-scroll svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.dg-fig figcaption { margin-top: 12px; font-size: .9rem; color: var(--muted); max-width: 70ch; }
+.dg-fig figcaption strong { color: var(--ink); }
+.dg { font-family: var(--sans); }
+.dg .paper { fill: var(--sheet); }
+.dg .dots { fill: color-mix(in srgb, var(--ink) 10%, transparent); }
+.dg .zone { fill: color-mix(in srgb, var(--ink) 2.5%, transparent); stroke: var(--ink); stroke-width: 1.3; }
+.dg .zone-tag { fill: var(--ink); }
+.dg .zone-tag-t { fill: var(--paper-2); font: 600 9px var(--mono); letter-spacing: .12em; }
+.dg .box { fill: var(--sheet); stroke: var(--line-strong); stroke-width: 1; }
+.dg .box-ext { fill: color-mix(in srgb, var(--ink) 4%, var(--sheet)); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.dg .box-focal { fill: var(--hi); stroke: var(--ink); stroke-width: 1.4; }
+.dg .box-store { fill: color-mix(in srgb, var(--ink) 6%, var(--sheet)); stroke: var(--ink); stroke-width: 1; }
+.dg .tag { fill: none; stroke: currentColor; stroke-width: .8; opacity: .5; }
+.dg .tag-t { font: 500 7.5px var(--mono); letter-spacing: .08em; fill: var(--muted); }
+.dg .name { font: 600 13px var(--sans); fill: var(--ink); }
+.dg .focal .name, .dg .focal .sub, .dg .focal .tag-t { fill: #111110; }
+.dg .sub { font: 400 9.5px var(--mono); fill: var(--muted); }
+.dg .ln { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+.dg .ln-main { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+.dg .ln-ret { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.dg .ln-no { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 3 3; }
+.dg .stop { stroke: var(--ink); stroke-width: 2.4; }
+.dg .mask { fill: var(--sheet); }
+.dg .al { font: 500 8.5px var(--mono); letter-spacing: .1em; fill: var(--muted); }
+.dg .al-main { font: 600 8.5px var(--mono); letter-spacing: .1em; fill: #111110; }
+.dg .al-chip { fill: var(--hi); }
+.dg .mk { fill: var(--muted); }
+.dg .mk-main { fill: var(--ink); }
+.dg .rule { stroke: var(--line); stroke-width: 1; }
+.dg .lg { font: 400 9.5px var(--sans); fill: var(--muted); }
+.dg .axis { font: 500 8.5px var(--mono); letter-spacing: .08em; fill: var(--muted); }
+.dg .seg-1 { fill: var(--ink); }
+.dg .seg-2 { fill: color-mix(in srgb, var(--ink) 55%, var(--sheet)); }
+.dg .seg-3 { fill: color-mix(in srgb, var(--ink) 28%, var(--sheet)); }
+.dg .seg-t { font: 600 10px var(--sans); }
+.dg .on-dark { fill: var(--sheet); }
+.dg .val { font: 600 22px var(--display); font-stretch: 112%; letter-spacing: -.02em; fill: var(--ink); }
+.dg .zero { fill: var(--hi); stroke: var(--ink); stroke-width: 1; }
+
+/* ================= HANDLES ================= */
+.handles { display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
+@media (min-width: 860px) { .handles { grid-template-columns: 1fr 1fr; } }
+.handles > div { padding: 28px 0; border-bottom: 1px solid var(--line-strong); }
+@media (min-width: 860px) { .handles > div { padding: 32px 40px 36px 0; } .handles > div:nth-child(even) { padding-left: 40px; padding-right: 0; border-left: 1px solid var(--line-strong); } }
+.handles h3 { font-family: var(--display); font-stretch: 112%; font-weight: 600; font-size: 1.5rem; letter-spacing: -.03em; margin-bottom: 14px; }
+.handles p { color: var(--ink-2); margin: 0; max-width: 52ch; }
+
+/* ================= TRUST PANEL (night) ================= */
+.panel { border: 1px solid var(--night-line); border-radius: 14px; padding: 28px; display: grid; gap: 32px; }
+@media (min-width: 1024px) { .panel { grid-template-columns: .95fr 1.6fr; padding: 40px; gap: 48px; } }
+.panel h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); font-weight: 500; font-stretch: 100%; line-height: 1; }
+.panel .intro p { color: var(--on-night-muted); max-width: 40ch; }
+.tcards { display: grid; gap: 10px; }
+@media (min-width: 640px) { .tcards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1180px) { .tcards { grid-template-columns: 1.2fr 1fr 1fr; } }
+.tcard { border-radius: 8px; padding: 22px; min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; transition: transform .35s var(--ease); }
+.tcard:hover { transform: translateY(-4px); }
+.tcard h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.tcard p { margin: 0; font-size: .92rem; line-height: 1.5; }
+.tc-light { background: #d9d7d1; color: #111110; }
+.tc-light p { color: #3b3a36; }
+.tc-hi { background: var(--hi); color: #111110; }
+.tc-hi p { color: #3b3a36; }
+.tc-dark { background: var(--night-3); }
+.tc-dark p { color: var(--on-night-muted); }
+.tc-line { border: 1px solid var(--night-line); }
+.tc-line p { color: var(--on-night-muted); }
+.tcard .big { font-size: clamp(1.55rem, 2.1vw, 2.05rem); letter-spacing: -.04em; }
+.tcard .big.sm { font-size: clamp(1.4rem, 1.8vw, 1.75rem); }
+.tcard a { color: inherit; font-weight: 600; }
+@media (min-width: 1180px) { .tc-wide { grid-column: span 2; } }
+.limits { margin-top: 56px; display: grid; gap: 0; border-top: 1px solid var(--night-line); }
+@media (min-width: 900px) { .limits { grid-template-columns: repeat(4, 1fr); } }
+.limits div { padding: 22px 24px 0 0; }
+@media (min-width: 900px) { .limits div + div { padding-left: 24px; border-left: 1px solid var(--night-line); } }
+.limits h3 { font-size: .98rem; color: var(--on-night); }
+.limits p { font-size: .9rem; color: var(--on-night-muted); margin: 0; }
+.limits-head { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--on-night-muted); margin: 56px 0 0; padding-bottom: 14px; }
+.limits-head + .limits { margin-top: 0; }
+
+/* ================= INSTALL ================= */
+.install { list-style: none; padding: 0; margin: 0; counter-reset: i; border-top: 1px solid var(--line-strong); }
+.install > li { counter-increment: i; display: grid; gap: 8px 32px; padding: 32px 0 36px; border-bottom: 1px solid var(--line-strong); scroll-margin-top: 80px; }
+@media (min-width: 900px) { .install > li { grid-template-columns: 140px minmax(0, 1fr); } }
+.install > li::before { content: "0" counter(i); font-family: var(--display); font-stretch: 125%; font-weight: 300; font-size: 2.6rem; line-height: 1; letter-spacing: -.04em; }
+.install > li > div > :last-child { margin-bottom: 0; }
+.install h3 { font-size: 1.35rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 12px; }
+.time { font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px; }
+.install ul, .install ol { padding-left: 1.2rem; }
+.install li li { margin-bottom: .4rem; }
+.mac-steps { list-style: none; padding: 0 !important; margin: 20px 0 8px; display: grid; gap: 18px; counter-reset: m; }
+@media (min-width: 1000px) { .mac-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mac-steps > li { counter-increment: m; display: flex; flex-direction: column; gap: 12px; margin: 0 !important; }
+.ms-text p { margin: 0; font-size: .95rem; }
+.ms-text p::before { content: counter(m, upper-alpha) "  "; font-family: var(--mono); font-weight: 600; }
+.ms-fig { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--paper-2); min-height: 120px; }
+.after-grid { display: grid; gap: 10px; margin-top: 40px; }
+@media (min-width: 760px) { .after-grid { grid-template-columns: 1fr 1fr; } }
+.after-grid .card { padding: 26px 28px; }
+.guide-banner { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; padding: 26px 28px; border-radius: 10px; background: var(--ink); color: var(--paper-2); }
+.guide-banner h3 { margin: 0 0 4px; font-family: var(--display); font-stretch: 112%; font-size: 1.4rem; letter-spacing: -.02em; }
+.guide-banner p { margin: 0; color: color-mix(in srgb, var(--paper-2) 70%, transparent); }
+.guide-banner .btn-ghost { border-color: color-mix(in srgb, var(--paper-2) 40%, transparent); color: var(--paper-2); }
+.guide-banner .btn-ghost:hover { border-color: var(--paper-2); color: var(--paper-2); }
+
+/* ================= END ================= */
+.end { padding: 120px 0 96px; text-align: left; }
+.end h2 { font-size: clamp(2.6rem, 7.4vw, 6.2rem); font-stretch: 108%; font-weight: 640; text-transform: uppercase; letter-spacing: -.055em; word-spacing: .14em; line-height: .88; margin: 0 0 36px; }
+.end .row { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.end .meta { display: grid; gap: 10px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--night-line); font-size: .92rem; color: var(--on-night-muted); }
+@media (min-width: 900px) { .end .meta { grid-template-columns: 1fr 1fr; gap: 40px; } }
+.end .meta h3 { color: var(--on-night); font-size: .98rem; }
+.end .meta p { margin: 0; }
+.end .meta a { color: var(--on-night); }
+
+
+/* ================= CINEMA: hero media, pinned statement, live redaction, bar reveals ================= */
+.hero > .wrap { position: relative; z-index: 1; }
+.hero-bg { position: absolute; top: 0; right: 0; bottom: 0; left: 42%; z-index: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
+.hero-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%;
+  mix-blend-mode: multiply; filter: grayscale(1) brightness(1.22) contrast(1.25);
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 96%); mask-image: linear-gradient(180deg, #000 62%, transparent 96%);
+  opacity: 0; transform: translate3d(0, var(--hy, 0px), 0) scale(1.06); transition: opacity 1.8s var(--ease), transform 1.8s var(--ease); }
+.hero-bg { isolation: auto; }
+.hero-media.is-ready { opacity: .9; transform: translate3d(0, var(--hy, 0px), 0) scale(1); }
+@media (prefers-color-scheme: dark) { .hero-media { mix-blend-mode: screen; filter: grayscale(1) invert(1) contrast(1.7) brightness(.85); } .hero-media.is-ready { opacity: .7; } }
+@media (max-width: 1023px) { .hero-bg { left: 0; height: 62%; -webkit-mask-image: none; mask-image: none; } .hero-media { object-position: 70% 30%; } .hero-media.is-ready { opacity: .28; } }
+.demo-fig { transform: translate3d(0, var(--fy, 0px), 0); will-change: transform; }
+
+/* pinned statement with the particle wave */
+.statement.pin { padding: 0; height: 230vh; position: relative; }
+.statement .stage { position: sticky; top: 0; height: 100vh; min-height: 560px; display: grid; place-items: center; overflow: hidden; isolation: isolate; }
+.statement .stage > .wrap { position: relative; z-index: 1; width: 100%; }
+.wave { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.6s var(--ease);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000 30%, transparent 75%);
+  transform: scale(var(--ws, 1.15)); }
+.wave.is-ready { opacity: .38; }
+.stage-meter { position: absolute; left: 50%; bottom: 32px; z-index: 1; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--on-night-muted); }
+.stage-meter i { display: block; width: 120px; height: 2px; background: var(--night-line); position: relative; overflow: hidden; }
+.stage-meter i::after { content: ""; position: absolute; inset: 0; background: var(--hi); transform-origin: left; transform: scaleX(var(--sp, 0)); }
+@media (prefers-reduced-motion: reduce) { .statement.pin { height: auto; } .statement .stage { position: relative; height: auto; padding: 140px 0; } .stage-meter { display: none; } }
+
+/* live redaction in the "What the AI sees" sheet */
+.swap { position: relative; display: inline-block; white-space: nowrap; }
+.swap .rv-real { font-family: var(--mono); font-size: .88rem; }
+.js .swap .tok { position: absolute; left: 0; top: 50%; transform: translateY(-50%); opacity: 0; transition: opacity .25s .2s; }
+.js .swap::after { content: ""; position: absolute; left: -2px; right: -2px; top: 1px; bottom: 1px; background: var(--hi); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.7,0,.2,1), background-color .2s; z-index: 0; }
+.js .swap .rv-real { position: relative; z-index: 1; transition: opacity .2s; }
+.js .swap.s1::after { transform: scaleX(1); }
+.js .swap.s2::after { background: var(--ink); transform: scaleX(1); }
+.js .swap.s2 .rv-real { opacity: 0; }
+.js .swap.s3::after { opacity: 0; }
+.js .swap.s3 .rv-real { opacity: 0; visibility: hidden; }
+.js .swap.s3 .tok { opacity: 1; position: absolute; }
+.swap.s3 { width: var(--tw, auto); }
+.count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stage-meter { white-space: nowrap; }
+
+/* section headings revealed by a sliding redaction bar */
+.section-head h2, .panel h2, .end h2 { position: relative; width: fit-content; }
+.js .rv h2::after, .js h2.rv::after { content: ""; position: absolute; left: -.04em; right: -.04em; top: .02em; bottom: .02em; background: var(--ink); transform-origin: right center; transform: scaleX(1); pointer-events: none; }
+.js .night .rv h2::after, .js .night h2.rv::after { background: var(--hi); }
+.js .rv.is-in h2::after, .js h2.rv.is-in::after { transform: scaleX(0); transition: transform .9s cubic-bezier(.7, 0, .2, 1) .2s; }
+@media (prefers-reduced-motion: reduce) { .js .rv h2::after, .js h2.rv::after { display: none; } }
+
+/* ================= Reveal ================= */
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js .rv.is-in { opacity: 1; transform: none; }
+.js .hero h1 .ln > span { transform: translateY(105%); }
+.js .hero.is-in h1 .ln > span { transform: none; transition: transform 1s cubic-bezier(.2, .8, .1, 1); }
+.js .hero.is-in h1 .ln:nth-child(2) > span { transition-delay: .11s; }
+.js .hero.is-in h1 .ln:nth-child(3) > span { transition-delay: .22s; }
+@media (prefers-reduced-motion: reduce) {
+  .js .rv, .js .hero h1 .ln > span { opacity: 1 !important; transform: none !important; }
+  .js .strike .bar { transform: scaleX(1) !important; }
+  .js .strike .bar b { opacity: 1 !important; }
+  .js .say .w { color: var(--on-night) !important; }
+}
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Redact Your Docs, back to top"><img src="favicon.svg" alt="" width="26" height="26"><span>Redact Your Docs</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#trust">Privacy</a>
+      <a href="#install">Install</a>
+      <a href="guide.html">Guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="header-meta">Free for Mac<br>v0.2 · open source</p>
+    <a class="btn btn-primary btn-small header-cta" href="#download" data-link="download">Download <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13"/><path d="m6 12 6 6 6-6"/></svg></span></a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"><video class="hero-media" data-src="media/rocks.mp4" poster="media/rocks-poster.jpg" muted loop playsinline preload="none" tabindex="-1"></video></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker"><span class="eyebrow">Free for Mac</span></div>
+          <h1 aria-label="Ask AI. Keep your name.">
+            <span class="ln" aria-hidden="true"><span>Ask AI.<sup>(free)</sup></span></span>
+            <span class="ln" aria-hidden="true"><span>Keep your</span></span>
+            <span class="ln" aria-hidden="true"><span><span class="strike">name<span class="bar"><b>[PERSON_1]</b></span></span>.</span></span>
+          </h1>
+          <div class="about">
+            <span class="label">(About)</span>
+            <p class="lede">Want ChatGPT, Claude or Gemini to explain a tax form, bank statement, contract or medical bill? Redact Your Docs swaps names, Social Security numbers, account numbers and other personal details for placeholders first, on your own computer. When the AI answers, it puts the real names back.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary btn-big" href="#download" data-link="download">Download for Mac <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13"/><path d="m6 12 6 6 6-6"/></svg></span></a>
+              <a class="guide-link" href="guide.html">Step-by-step guide with pictures <span aria-hidden="true">→</span></a>
+            </div>
+            <ul class="trust-line" aria-label="At a glance">
+              <li>No account</li>
+              <li>Nothing to upload to</li>
+              <li class="yes">Works with Wi-Fi off after setup</li>
+            </ul>
+          </div>
+        </div>
+
+        <figure class="demo-fig">
+          <div class="hero-mount" id="ryd-hero" role="img" aria-labelledby="demo-desc">
+            <picture>
+              <source media="(max-width: 591px) and (prefers-color-scheme: dark)" srcset="assets/hero-poster-compact-dark.jpg" width="716" height="704">
+              <source media="(max-width: 591px)" srcset="assets/hero-poster-compact.jpg" width="716" height="704">
+              <source media="(prefers-color-scheme: dark)" srcset="assets/hero-poster-dark.jpg" width="1200" height="940">
+              <img src="assets/hero-poster.jpg" alt="" width="1200" height="940" decoding="async" fetchpriority="high">
+            </picture>
+          </div>
+          <figcaption class="demo-cap">
+            <p id="demo-desc">Drawing of the app in your browser at 127.0.0.1 (this computer), with an invented W-2: the name, SSN, employer and address become placeholders like [PERSON_1] and [SSN_1], and Restore puts them back.</p>
+            <button class="pause" type="button" id="demo-toggle" hidden><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><span>Pause animation</span></button>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="frame rv">
+        <div class="fr-dark">
+          <span class="label">Check your Mac first · 30 seconds</span>
+          <div>
+            <p>Apple menu → <span class="ui">About This Mac</span>. You need an <strong>Apple M1 chip or newer</strong> (M2, M3, M4…) and <strong>macOS 14 Sonoma</strong> or newer. Most Macs from late 2020 on qualify.</p>
+          </div>
+        </div>
+        <div class="fr-light">
+          <span class="label">Where it runs</span>
+          <div><div class="big">127.0.0.1</div><p>The address of your own computer. Not a website.</p></div>
+        </div>
+        <div class="fr-light">
+          <span class="label">After setup</span>
+          <div><div class="big">Wi-Fi off</div><p>It still works. Try it.</p></div>
+        </div>
+      </div>
+      <p class="formerly">Formerly called RedactLocal · Apple Silicon · macOS 14+ · Free · Open source</p>
+    </div>
+
+    <div class="band" aria-hidden="true">
+      <div class="wrap wide">
+        <div class="l">On your Mac <span>· always</span></div>
+        <a class="c" href="#say" tabindex="-1"><i>↓</i>Scroll down</a>
+        <div class="r">Nothing uploaded by the app</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="night statement pin" id="say" aria-label="What it does, in one paragraph">
+    <div class="stage">
+    <video class="wave" data-src="media/wave.mp4" poster="media/wave-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="wrap">
+      <p class="say" data-say>Your AI can read the W-2 for <span class="pii" data-tok="[PERSON_1]"><span class="real-v">John Q. Public</span><span class="tokv" aria-hidden="true">[PERSON_1]</span></span>, SSN <span class="pii" data-tok="[SSN_1]"><span class="real-v">536-22-1234</span><span class="tokv" aria-hidden="true">[SSN_1]</span></span>, at <span class="pii" data-tok="[ORG_1]"><span class="real-v">Acme Widgets</span><span class="tokv" aria-hidden="true">[ORG_1]</span></span>. It doesn't need to know who he is. So the name comes out first, on your Mac, and goes back in when the answer comes home.</p>
+      <p class="sub">Placeholders go out. Real names come back. <em>Everything in between happens on your Mac.</em></p>
+    </div>
+    <div class="stage-meter" aria-hidden="true"><span>Redacting</span><i></i><span class="count" data-count>0 / 3</span></div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <span class="eyebrow">How it works</span>
+        <h2 id="how-title">Three steps, all on your Mac</h2>
+        <p>The page opens in your browser, but it runs on your own computer. Nothing is uploaded by Redact Your Docs, and there's no account.</p>
+      </div>
+      <ol class="steps rv">
+        <li>
+          <h3>Drop your file</h3>
+          <p>Drag a PDF, photo, Word, Excel or PowerPoint file onto the Redact Your Docs page.</p>
+        </li>
+        <li>
+          <h3>Check, then redact</h3>
+          <p>It shows what it found. Untick anything that's fine to keep, or draw a box over something it missed, then click <span class="ui">Redact everything found</span>. It double-checks its own output before handing it to you.</p>
+        </li>
+        <li>
+          <h3>Ask your AI, then Restore</h3>
+          <p>Click <span class="ui">Copy text for AI</span> and paste it into ChatGPT, Claude or Gemini. The copied text starts with a short note that tells the AI what the placeholders mean.</p>
+          <p>Paste the AI's answer into <span class="ui">Restore</span> to put the real names back.</p>
+        </li>
+      </ol>
+      <figure class="demo-video rv">
+        <video controls preload="none" playsinline poster="media/demo-poster.jpg" width="1280" height="720" aria-label="One-minute demo of Redact Your Docs">
+          <source src="media/demo.mp4" type="video/mp4">
+          <track kind="captions" src="media/demo.vtt" srclang="en" label="English" default>
+        </video>
+        <figcaption>1-minute demo, with captions. Everything shown is invented sample data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="example" class="section-alt" aria-labelledby="example-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <span class="eyebrow">Before and after</span>
+        <h2 id="example-title">The AI gets the numbers, not your identity</h2>
+        <p>Each personal detail becomes a placeholder like <code>[PERSON_1]</code>, so the AI can still follow the document. Dollar amounts on tax forms stay, so its answers are still useful.</p>
+      </div>
+
+      <figure class="compare rv" aria-label="Example: part of a W-2 before and after redaction">
+        <div class="doc">
+          <div class="doc-head"><strong>Form W-2 · example</strong><span class="label">Stays on your Mac</span></div>
+          <table class="w2">
+            <caption class="sr-only">Original W-2 fields, invented example data. Personal details are highlighted.</caption>
+            <tbody>
+              <tr><th scope="row">Employee's name</th><td><span class="mark">John Q. Public</span></td></tr>
+              <tr><th scope="row">Employee's SSN</th><td><span class="mark">536-22-1234</span></td></tr>
+              <tr><th scope="row">Employee's address</th><td><span class="mark">123 Maple St, Springfield</span></td></tr>
+              <tr><th scope="row">Employer</th><td><span class="mark">Acme Widgets Inc</span></td></tr>
+              <tr><th scope="row">Box 1: Wages</th><td>$65,432.10</td></tr>
+              <tr><th scope="row">Box 2: Federal tax withheld</th><td>$7,210.55</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mid" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17"/><path d="m14 6 6 6-6 6"/></svg>Redact</span></div>
+        <div class="doc" data-sheet>
+          <div class="doc-head"><strong>What the AI sees</strong><span class="label" data-sheet-label>Cleaned</span></div>
+          <table class="w2">
+            <caption class="sr-only">The same W-2 fields after redaction</caption>
+            <tbody>
+              <tr><th scope="row">Employee's name</th><td><span class="swap" data-real="John Q. Public"><span class="tok">[PERSON_1]</span></span></td></tr>
+              <tr><th scope="row">Employee's SSN</th><td><span class="swap" data-real="536-22-1234"><span class="tok">[SSN_1]</span></span></td></tr>
+              <tr><th scope="row">Employee's address</th><td><span class="swap" data-real="123 Maple St, Springfield"><span class="tok">[ADDRESS_1]</span></span></td></tr>
+              <tr><th scope="row">Employer</th><td><span class="swap" data-real="Acme Widgets Inc"><span class="tok">[ORG_1]</span></span></td></tr>
+              <tr><th scope="row">Box 1: Wages</th><td><span class="kept">$65,432.10</span></td></tr>
+              <tr><th scope="row">Box 2: Federal tax withheld</th><td><span class="kept">$7,210.55</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+
+      <div class="restore rv" role="group" aria-label="Example: the AI's answer before and after Restore">
+        <div class="bubble">
+          <span class="label">The AI's answer</span>
+          <p><span class="tok">[PERSON_1]</span> earned $65,432.10 from <span class="tok">[ORG_1]</span>, and $7,210.55 was withheld for federal tax.</p>
+        </div>
+        <div class="mid" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17"/><path d="m14 6 6 6-6 6"/></svg>Restore</span></div>
+        <div class="bubble yours">
+          <span class="label">After Restore, on your Mac</span>
+          <p><span class="real">John Q. Public</span> earned $65,432.10 from <span class="real">Acme Widgets Inc</span>, and $7,210.55 was withheld for federal tax.</p>
+        </div>
+      </div>
+      <div class="legend-row" aria-label="Key">
+        <span><span class="mark">Highlighted</span> found and removed</span>
+        <span><span class="tok">[PERSON_1]</span> what the AI sees instead</span>
+        <span><span class="kept">$65,432.10</span> kept, so the answer stays useful</span>
+      </div>
+      <p class="legend-row">All names and numbers here are invented. In PDFs and images, the details are removed and covered with a black box and a label such as <code>[PERSON_1]</code>. You can also choose realistic fake values or partial masks like <code>***-**-1234</code>.</p>
+    </div>
+  </section>
+
+  <section id="boundary" aria-labelledby="boundary-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <span class="eyebrow">Two diagrams</span>
+        <h2 id="boundary-title">Only placeholders cross the line</h2>
+        <p>Here's exactly what moves, and what never does.</p>
+      </div>
+      <div class="dg-wrap">
+        <figure class="dg-fig rv">
+          <p class="swipe" aria-hidden="true">← Swipe to see the whole diagram →</p>
+          <div class="dg-scroll" role="img" aria-labelledby="dg-flow-title dg-flow-desc">
+            <svg class="dg" viewBox="0 0 960 472" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <title id="dg-flow-title">What stays on your Mac</title>
+              <desc id="dg-flow-desc">Your document goes into Redact Your Docs on your Mac. Only text with placeholders goes to the AI chat. The AI's answer comes back to Restore on your Mac. The real values are saved on your Mac and never sent.</desc>
+              <defs>
+                <pattern id="dg-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" class="dots"/></pattern>
+                <marker id="dg-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="mk"/></marker>
+                <marker id="dg-ar-main" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" class="mk-main"/></marker>
+              </defs>
+              <rect width="960" height="472" class="paper"/>
+              <rect width="960" height="400" fill="url(#dg-dots)" opacity=".6"/>
+
+              <!-- Trust zone: your Mac -->
+              <rect x="24" y="44" width="620" height="332" rx="8" class="zone"/>
+              <rect x="40" y="36" width="196" height="16" rx="2" class="zone-tag"/>
+              <text x="138" y="48" text-anchor="middle" class="zone-tag-t">YOUR MAC · THIS COMPUTER</text>
+              <text x="800" y="140" text-anchor="middle" class="axis">THE INTERNET</text>
+
+              <!-- arrows first -->
+              <line x1="216" y1="212" x2="276" y2="212" class="ln" marker-end="url(#dg-ar)"/>
+              <line x1="484" y1="196" x2="744" y2="196" class="ln-main" marker-end="url(#dg-ar-main)"/>
+              <line x1="748" y1="228" x2="488" y2="228" class="ln-ret" marker-end="url(#dg-ar)"/>
+              <line x1="380" y1="256" x2="380" y2="292" class="ln" marker-end="url(#dg-ar)" marker-start="url(#dg-ar)"/>
+              <path d="M 484,328 H 632" class="ln-no"/>
+              <line x1="634" y1="314" x2="634" y2="342" class="stop"/>
+
+              <!-- arrow labels (masked, 8px off the stroke) -->
+              <rect x="222" y="190" width="48" height="13" rx="2" class="mask"/>
+              <text x="246" y="200" text-anchor="middle" class="al">DROP</text>
+              <rect x="550" y="172" width="104" height="15" rx="2" class="al-chip"/>
+              <text x="602" y="183" text-anchor="middle" class="al-main">PLACEHOLDERS</text>
+              <rect x="532" y="237" width="76" height="13" rx="2" class="mask"/>
+              <text x="570" y="247" text-anchor="middle" class="al">YOU PASTE</text>
+              <rect x="390" y="267" width="84" height="13" rx="2" class="mask"/>
+              <text x="432" y="277" text-anchor="middle" class="al">REAL VALUES</text>
+              <rect x="514" y="336" width="88" height="13" rx="2" class="mask"/>
+              <text x="558" y="346" text-anchor="middle" class="al">NEVER SENT</text>
+
+              <!-- Node: your document -->
+              <rect x="56" y="176" width="160" height="72" rx="6" class="box"/>
+              <text x="136" y="208" text-anchor="middle" class="name">Your document</text>
+              <text x="136" y="226" text-anchor="middle" class="sub">PDF · photo · Word · Excel</text>
+
+              <!-- Node: the app (focal) -->
+              <g class="focal">
+                <rect x="276" y="168" width="208" height="88" rx="6" class="box-focal"/>
+                <rect x="288" y="178" width="34" height="13" rx="2" class="tag" stroke="#111110"/>
+                <text x="305" y="187.5" text-anchor="middle" class="tag-t">APP</text>
+                <text x="380" y="214" text-anchor="middle" class="name">Redact Your Docs</text>
+                <text x="380" y="232" text-anchor="middle" class="sub">127.0.0.1 · redact + restore</text>
+              </g>
+
+              <!-- Node: restore key (store) -->
+              <rect x="276" y="296" width="208" height="64" rx="6" class="box-store"/>
+              <text x="380" y="323" text-anchor="middle" class="name">Restore key</text>
+              <text x="380" y="341" text-anchor="middle" class="sub">[PERSON_1] = John Q. Public</text>
+
+              <!-- Node: any AI chat (external) -->
+              <rect x="748" y="172" width="184" height="80" rx="6" class="box-ext"/>
+              <text x="840" y="207" text-anchor="middle" class="name">Any AI chat</text>
+              <text x="840" y="225" text-anchor="middle" class="sub">sees [PERSON_1], not you</text>
+
+              <!-- legend strip -->
+              <line x1="24" y1="408" x2="936" y2="408" class="rule"/>
+              <line x1="24" y1="440" x2="56" y2="440" class="ln-main"/>
+              <text x="64" y="443" class="lg">Leaves your Mac (you paste it)</text>
+              <line x1="252" y1="440" x2="284" y2="440" class="ln-ret"/>
+              <text x="292" y="443" class="lg">Comes back (you paste the answer)</text>
+              <line x1="500" y1="440" x2="524" y2="440" class="ln-no"/><line x1="526" y1="432" x2="526" y2="448" class="stop"/>
+              <text x="536" y="443" class="lg">Stops at the edge of your Mac</text>
+              <rect x="736" y="433" width="14" height="14" rx="2" class="box-focal"/>
+              <text x="758" y="443" class="lg">Runs on your Mac</text>
+            </svg>
+          </div>
+          <figcaption><strong>The line is your Mac.</strong> The app never talks to an AI service itself: you copy the cleaned text out and paste the answer back in. The key that turns <code>[PERSON_1]</code> back into a name is saved on your Mac only.</figcaption>
+        </figure>
+
+        <figure class="dg-fig rv">
+          <p class="swipe" aria-hidden="true">← Swipe to see the whole diagram →</p>
+          <div class="dg-scroll" role="img" aria-labelledby="dg-dl-title dg-dl-desc">
+            <svg class="dg" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <title id="dg-dl-title">What the internet is used for</title>
+              <desc id="dg-dl-desc">First-time setup downloads about 1.5 gigabytes once: the name-finding model, about 1.15 gigabytes, the app's building blocks, about 0.35, and Python with its installer, under 0.05. Every launch after that downloads nothing.</desc>
+              <rect width="960" height="300" class="paper"/>
+              <text x="40" y="52" class="axis">FIRST-TIME SETUP · ONCE</text>
+              <text x="920" y="52" text-anchor="end" class="val">≈ 1.5 GB</text>
+              <!-- scale: 760px = 1.6 GB  → 475 px/GB ; x0 = 40 -->
+              <rect x="40" y="68" width="546" height="56" class="seg-1"/>
+              <rect x="588" y="68" width="166" height="56" class="seg-2"/>
+              <rect x="756" y="68" width="24" height="56" class="seg-3"/>
+              <text x="56" y="101" class="seg-t on-dark">Name-finding model · 1.15 GB</text>
+              <text x="604" y="101" class="seg-t on-dark">Building blocks · 0.35</text>
+              <line x1="768" y1="128" x2="768" y2="144" class="rule"/>
+              <text x="768" y="158" text-anchor="middle" class="axis">PYTHON · &lt;0.05</text>
+
+              <line x1="40" y1="190" x2="920" y2="190" class="rule"/>
+              <text x="40" y="226" class="axis">EVERY LAUNCH AFTER THAT</text>
+              <text x="920" y="226" text-anchor="end" class="val">0 GB</text>
+              <rect x="40" y="240" width="4" height="40" class="zero"/>
+              <text x="56" y="265" class="lg">Nothing downloaded. Your documents are never part of any download or upload.</text>
+            </svg>
+          </div>
+          <figcaption><strong>The internet is only for setup.</strong> Sizes measured on a test install and rounded. Installing a newer version may download updated parts.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="handles" class="section-alt" aria-labelledby="handles-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <span class="eyebrow">What it handles</span>
+        <h2 id="handles-title">Your everyday paperwork</h2>
+        <p>Tax forms, bank statements, contracts, medical bills, résumés, HR notes.</p>
+      </div>
+      <div class="handles rv">
+        <div>
+          <h3>Files</h3>
+          <ul class="ticks">
+            <li>PDFs, typed or scanned</li>
+            <li>Photos and screenshots (JPG, PNG, WEBP, HEIC)</li>
+            <li>Word, Excel and PowerPoint (.docx, .xlsx, .pptx)</li>
+            <li>Text files (TXT, Markdown, HTML, CSV, JSON)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What it looks for</h3>
+          <ul class="ticks">
+            <li>Names, companies, addresses, emails and phone numbers</li>
+            <li>Social Security numbers, tax IDs, bank, routing, account and card numbers</li>
+            <li>Dates of birth and ID numbers</li>
+            <li>Faces in photos and scans</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Real redaction</h3>
+          <p>The text is actually removed, not just covered with a black box. Hidden extras like file metadata, and comments and tracked changes in Word files, are stripped too.</p>
+        </div>
+        <div>
+          <h3>It checks its own work</h3>
+          <p>After redacting, it re-reads every file it made. If anything it removed is still in there, it holds that file back instead of handing it to you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust" class="night" aria-labelledby="trust-title">
+    <div class="wrap">
+      <div class="panel rv">
+        <div class="intro">
+          <span class="eyebrow">Why you can trust it</span>
+          <h2 id="trust-title">Don't take our word for it. Check.</h2>
+          <p>A privacy tool should be easy to verify. Here's how, in plain terms.</p>
+        </div>
+        <div class="tcards">
+          <div class="tcard tc-hi">
+            <div class="big">Wi-Fi off</div>
+            <div><h3>The Wi-Fi-off test</h3><p>After the one-time setup, turn off Wi-Fi and redact a document. It still works, because everything runs on your Mac.</p></div>
+          </div>
+          <div class="tcard tc-dark">
+            <div class="big">127.0.0.1</div>
+            <div><h3>This computer only</h3><p>The page opens at 127.0.0.1, which means "this computer". It isn't a website, and it refuses requests from other sites.</p></div>
+          </div>
+          <div class="tcard tc-light">
+            <div class="big">0 accounts</div>
+            <div><h3>No account</h3><p>No sign-up, no email, no login. There's nothing to send your files to.</p></div>
+          </div>
+          <div class="tcard tc-line tc-wide">
+            <div class="big">Public code</div>
+            <div><h3>Open source</h3><p>All of the code is public, so anyone can read it and point out problems. <a href="#download" data-link="source">Read the code</a>.</p></div>
+          </div>
+          <div class="tcard tc-dark">
+            <div class="big sm">Setup only</div>
+            <div><h3>The internet is for setup</h3><p>First-time setup downloads the tools it needs (about 1.5 GB). Your files aren't involved, and nothing is sent about them.</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="limits-head">Honest limits</p>
+      <div class="limits rv">
+        <div><h3>Good, not perfect</h3><p>No automatic tool catches everything. Handwriting, very blurry scans and names in less common languages are the weakest spots. Glance at the Review page before you share.</p></div>
+        <div><h3>The self-check has limits</h3><p>It catches leftovers of what it found. It can't catch something it never recognized.</p></div>
+        <div><h3>The AI sees what's left</h3><p>Dollar amounts, form names and the rest of the text go to the AI. Make sure you're comfortable with what remains.</p></div>
+        <div><h3>Not a compliance product</h3><p>It can help you share less with AI services. Your own professional and legal obligations still apply.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <span class="eyebrow">Install</span>
+        <h2 id="install-title">Set it up once. Most of it is waiting.</h2>
+        <p>The first time takes about 5–20 minutes, once. After that it starts in seconds.</p>
+      </div>
+      <ol class="install">
+        <li>
+          <div>
+            <h3>Check your Mac <span class="time">30 seconds</span></h3>
+            <p>Click the Apple menu (top-left corner of your screen) → <span class="ui">About This Mac</span>.</p>
+            <ul>
+              <li>Next to <span class="ui">Chip</span> it should say Apple M1 or newer (M2, M3, M4…). If it says Intel, this app won't run on that Mac.</li>
+              <li>The version should be macOS 14 Sonoma or newer.</li>
+              <li>You also need about 4 GB of free disk space, and internet for the first setup.</li>
+            </ul>
+          </div>
+        </li>
+        <li id="download">
+          <div>
+            <h3>Download it <span class="time">1–2 minutes</span></h3>
+            <p><a class="btn btn-primary" href="#download" data-link="download">Download for Mac <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13"/><path d="m6 12 6 6 6-6"/></svg></span></a></p>
+            <p class="callout"><strong>If you land on GitHub instead</strong>Under <span class="ui">Assets</span>, click <span class="ui">RedactYourDocs-mac.zip</span>. Ignore "Source code" and the .sha256 files.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Unzip it and move it to Applications <span class="time">1 minute</span></h3>
+            <ol>
+              <li>Open your <span class="ui">Downloads</span> folder and double-click <span class="ui">RedactYourDocs-mac.zip</span>. If you already see a folder, skip unzipping: Safari often does it for you.</li>
+              <li>Open the folder and drag <span class="ui">Redact Your Docs</span> onto <span class="ui">Applications</span> in the Finder sidebar.</li>
+            </ol>
+          </div>
+        </li>
+        <li id="security-warning">
+          <div>
+            <h3>Open it, and get past the security warning <span class="time">2 minutes, once</span></h3>
+            <p>Double-click <span class="ui">Redact Your Docs</span> in Applications. Your Mac will say: <em>"Apple could not verify 'Redact Your Docs' is free of malware…"</em></p>
+            <p class="callout"><strong>This is expected.</strong>Your Mac shows this for every app that isn't distributed through Apple's paid developer program. Redact Your Docs is free and isn't part of it. Nothing has run yet.</p>
+            <ol class="mac-steps">
+              <li>
+                <div class="ms-text"><p><span class="ui">Click Done.</span> (On some Macs it says OK or Cancel.) Don't click Move to Trash.</p></div>
+                <div class="ms-fig" data-mac-step="warning" role="img" aria-label="Simplified drawing: the warning box with the app's icon, the words Apple could not verify Redact Your Docs is free of malware, and two buttons, Done and Move to Trash. The pointer is on Done."></div>
+              </li>
+              <li>
+                <div class="ms-text"><p>Open the Apple menu → <span class="ui">System Settings</span> → <span class="ui">Privacy &amp; Security</span>. Scroll down to the line about Redact Your Docs and click <span class="ui">Open Anyway</span>.</p></div>
+                <div class="ms-fig" data-mac-step="settings" role="img" aria-label="Simplified drawing: System Settings with Privacy and Security selected, scrolled to Security, where a line says Redact Your Docs was blocked, with an Open Anyway button. The pointer is on Open Anyway."></div>
+              </li>
+              <li>
+                <div class="ms-text"><p>A box asks again. Click <span class="ui">Open Anyway</span>, then type your Mac password or use Touch ID.</p></div>
+                <div class="ms-fig" data-mac-step="confirm" role="img" aria-label="Simplified drawing: a second box in front of System Settings with an Open Anyway button. The pointer is on Open Anyway."></div>
+              </li>
+            </ol>
+            <p class="mac-fig-note">Simplified drawings, not screenshots. The exact wording can differ a little between macOS versions.</p>
+            <p class="callout callout-warm"><strong>Don't see Open Anyway?</strong>Double-click the app again, click <span class="ui">Done</span>, then go back to Privacy &amp; Security within a minute and scroll all the way down.</p>
+            <p>You only do this once. From then on it opens with a normal double-click.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Let it set itself up <span class="time">about 5–20 minutes, once</span></h3>
+            <ol>
+              <li>A small message says it's setting itself up. Click <span class="ui">OK</span>.</li>
+              <li>No window and no Dock icon appear. That's normal: it works quietly in the background.</li>
+              <li>If your Mac asks, allow notifications. They show each step.</li>
+              <li>Don't open the app again while it works. It downloads about 1.5 GB once, so it can take up to 20 minutes, depending on your internet.</li>
+              <li>When it's ready, your browser opens by itself and shows the Redact Your Docs page.</li>
+            </ol>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Use it in your browser</h3>
+            <p>The page lives at <code>127.0.0.1</code>, which means this computer. Drop a file, click <span class="ui">Redact everything found</span>, then <span class="ui">Copy text for AI</span>. Paste the AI's answer into <span class="ui">Restore</span>.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="after-grid">
+        <div class="card">
+          <h3>Next time</h3>
+          <p>Double-click <span class="ui">Redact Your Docs</span> in Applications. The page opens in a few seconds. No setup, no internet needed.</p>
+          <p>Closed the tab by mistake? Double-click the app again. It just opens the page.</p>
+        </div>
+        <div class="card">
+          <h3>How to stop it</h3>
+          <p>Click <span class="ui">Quit</span> at the top right of the page, then the red <span class="ui">Quit</span> to confirm.</p>
+          <p>Closing the tab doesn't stop it. It keeps running quietly until you click Quit or restart your Mac.</p>
+        </div>
+      </div>
+
+      <div class="guide-banner">
+        <div>
+          <h3>Step-by-step guide with pictures</h3>
+          <p>Every click, from download to Restore, with a picture of each screen.</p>
+        </div>
+        <a class="btn btn-ghost" href="guide.html">Open the guide <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-alt" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is it free?</summary>
+          <div class="answer"><p>Yes. It's free and open source. No account, no subscription, no ads.</p></div>
+        </details>
+        <details>
+          <summary>Why does my Mac show a security warning?</summary>
+          <div class="answer"><p>Your Mac shows it for every app that isn't distributed through Apple's paid developer program, so macOS can't confirm who made it. Nothing has run yet. Click Done, then open System Settings → Privacy &amp; Security and click Open Anyway. You only do this once. <a href="#security-warning">See the pictures</a>.</p></div>
+        </details>
+        <details>
+          <summary>Does it work offline?</summary>
+          <div class="answer"><p>Yes, after the one-time setup. Setup needs the internet to download its tools and the detection model. After that, try it with Wi-Fi off.</p></div>
+        </details>
+        <details>
+          <summary>What does the AI actually see?</summary>
+          <div class="answer"><p>Your document with the personal details swapped out, for example: "<code>[PERSON_1]</code> earned $65,432.10 from <code>[ORG_1]</code>." Dollar amounts, form names and box numbers stay. In PDFs and images the AI sees a black box with a label, and faces are blacked out.</p><p>You can also choose realistic fake names, partial masks (<code>***-**-1234</code>) or plain labels.</p></div>
+        </details>
+        <details>
+          <summary>Do I have to explain the placeholders to the AI?</summary>
+          <div class="answer"><p>No. Text copied with <span class="ui">Copy text for AI</span> starts with a short note that tells the AI what <code>[PERSON_1]</code> and the other labels mean. If you attach the cleaned file instead, paste that note first: it's in the guide.</p></div>
+        </details>
+        <details>
+          <summary>Can I get the real names back in the AI's answer?</summary>
+          <div class="answer"><p>Yes. Paste the answer into Restore. This works with the default placeholders and with realistic fake values, but not with masks or plain labels. The key that matches placeholders to real names stays on your Mac.</p></div>
+        </details>
+        <details>
+          <summary>Is it perfect?</summary>
+          <div class="answer"><p>No. It catches a lot, but no automatic tool catches everything. Use the Review page to check, untick things, or draw a box over anything it missed. Handwriting and very poor scans are the weakest spots.</p></div>
+        </details>
+        <details>
+          <summary>What files does it handle?</summary>
+          <div class="answer"><p>PDFs (typed or scanned), photos (JPG, PNG, WEBP, HEIC), Word, Excel and PowerPoint files (.docx, .xlsx, .pptx) and text files (TXT, MD, HTML, CSV, JSON). For older .doc or .xls files, save them as .docx or .xlsx first.</p></div>
+        </details>
+        <details>
+          <summary>Does the creator see my files?</summary>
+          <div class="answer"><p>No. There's no server to send them to and no account. The app runs entirely on your Mac, and the code is public so anyone can check. Its working copies are deleted 30 minutes after you last use them, or when you click Quit.</p></div>
+        </details>
+        <details>
+          <summary>How big is it? How long does setup take?</summary>
+          <div class="answer"><p>Setup downloads about 1.5 GB once and takes about 5–20 minutes, depending on your internet. Leave about 4 GB of free disk space. After that it starts in seconds.</p></div>
+        </details>
+        <details>
+          <summary>How do I uninstall it?</summary>
+          <div class="answer"><p>Click Quit on the page, drag the app to the Trash, then delete these folders to remove its settings, restore keys and downloaded tools:</p><p><code>~/Library/Application Support/Redact Your Docs</code><br><code>~/Library/Caches/redactyourdocs</code><br><code>~/Library/Logs/Redact Your Docs</code></p><p>The <a href="guide.html#uninstall">guide</a> shows how to open these folders.</p></div>
+        </details>
+        <details>
+          <summary>Is it HIPAA or GDPR compliant? Can I use it for client work?</summary>
+          <div class="answer"><p>Redact Your Docs is a tool, not a compliance certification. It can help you share less with AI services, but you still need to follow your own professional and legal obligations, and review the output before you share it.</p></div>
+        </details>
+        <details>
+          <summary>Is there a Windows version?</summary>
+          <div class="answer"><p>Not yet. It's Mac only for now. Windows is planned.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="night end" id="windows" aria-labelledby="end-title">
+    <div class="wrap">
+      <h2 id="end-title" class="rv">Ask AI.<br>Keep your name.</h2>
+      <div class="row rv">
+        <a class="btn btn-primary btn-big" href="#download" data-link="download">Download for Mac <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13"/><path d="m6 12 6 6 6-6"/></svg></span></a>
+        <a class="btn btn-ghost" href="guide.html">Read the guide <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="meta" id="tech">
+        <div>
+          <h3>Windows coming soon</h3>
+          <p>Want to know when it's ready? <a href="#download" data-link="source">Watch the project on GitHub</a>.</p>
+        </div>
+        <div>
+          <h3>For tech-savvy people</h3>
+          <p>License: free software under the GNU AGPL-3.0. <a href="#download" data-link="source">Source code on GitHub</a>. Each download is built by GitHub from the published code and comes with a SHA-256 checksum. <a href="#download" data-link="releases">All releases and checksums</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="no-track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>This page has no trackers or cookies.</p>
+    <p>Redact Your Docs is free software under the GNU AGPL-3.0 license. <a href="#download" data-link="source">Source code on GitHub</a> · <a href="#download" data-link="releases">All releases and checksums</a> · <a href="guide.html">Step-by-step guide</a></p>
+    <p>Formerly called RedactLocal. Not affiliated with OpenAI, Anthropic or Google.</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="assets/illustrations.js" defer></script>
+</body>
+</html>

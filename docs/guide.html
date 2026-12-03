@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step-by-step guide · Redact Your Docs</title>
+<meta name="description" content="Every click to install and use Redact Your Docs on a Mac, with a picture of each screen. Free, no account, works with Wi-Fi off after setup.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<!-- Optional: set to "owner/repo" if this page is served from a custom domain instead of <owner>.github.io/<repo>/ -->
+<meta name="ryd-repo" content="">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="assets/illustrations.css">
+<style>
+.g-hero { padding: 48px 0 28px; }
+@media (min-width: 720px) { .g-hero { padding: 72px 0 36px; } }
+.g-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.1rem); margin-bottom: .8rem; }
+.g-hero .lede { color: var(--muted); font-size: 1.1rem; max-width: 62ch; margin-bottom: 1.2rem; }
+.g-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.g-meta li { padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: .92rem; font-weight: 600; }
+.g-meta li span { color: var(--muted); font-weight: 500; }
+
+.g-layout { display: grid; gap: 32px; padding-bottom: 80px; }
+@media (min-width: 1000px) { .g-layout { grid-template-columns: 230px minmax(0, 1fr); gap: 48px; align-items: start; } }
+.toc { font-size: .93rem; }
+@media (min-width: 1000px) { .toc { position: sticky; top: 88px; max-height: calc(100vh - 110px); overflow: auto; } }
+.toc details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 14px 10px; }
+.toc summary { cursor: pointer; font-weight: 650; padding: 10px 0; min-height: 44px; display: flex; align-items: center; }
+@media (min-width: 1000px) { .toc details { background: none; border: 0; padding: 0; } .toc summary { pointer-events: none; list-style: none; padding-top: 0; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .76rem; } .toc summary::-webkit-details-marker { display: none; } }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc a { display: flex; gap: 10px; padding: 7px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; line-height: 1.35; }
+.toc a:hover { background: var(--surface-2); color: var(--text); }
+.toc a b { color: var(--accent-ink); font-weight: 700; min-width: 1.4em; }
+
+.g-steps { display: grid; gap: 20px; min-width: 0; }
+.g-step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 20px; scroll-margin-top: 84px; min-width: 0; }
+@media (min-width: 720px) { .g-step { padding: 30px 32px; } }
+.g-step > h2 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: .9rem; }
+.g-step > h2 .n { font-family: var(--sans); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); flex-basis: 100%; }
+.g-step > h2 .t { font-family: var(--sans); font-size: .95rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.g-step p, .g-step li { color: var(--text); }
+.g-step ol, .g-step ul { padding-left: 1.3rem; margin: 0 0 1rem; }
+.g-step li { margin-bottom: .45rem; }
+.g-step li::marker { color: var(--accent-ink); font-weight: 700; }
+.g-step > :last-child { margin-bottom: 0; }
+.g-step .checklist { list-style: none; padding: 0; }
+.g-step .checklist li { position: relative; padding-left: 32px; }
+.g-step .checklist li::before { content: ""; position: absolute; left: 0; top: .2em; width: 18px; height: 18px; border: 2px solid var(--line-strong); border-radius: 5px; }
+.shot { margin: 18px 0; }
+.shot a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface-2); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { margin-top: 8px; font-size: .88rem; color: var(--muted); }
+.shot-strip a { box-shadow: none; }
+.note-box { margin-top: 8px; }
+.note-box summary { cursor: pointer; font-weight: 650; color: var(--accent-ink); min-height: 44px; display: inline-flex; align-items: center; }
+.note-box pre { white-space: pre-wrap; font: .86rem/1.55 var(--mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 8px 0 10px; max-height: 340px; overflow: auto; }
+.copy-btn { font-size: .95rem; }
+.copy-btn[data-done] { border-color: var(--accent); }
+.g-step code { font-size: .85em; }
+.path-list { list-style: none; padding: 0 !important; display: grid; gap: 6px; }
+.path-list code { display: inline-block; }
+.dl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 1rem; }
+.qa h3 { margin-top: 1.2rem; font-size: 1.05rem; }
+.qa h3:first-of-type { margin-top: 0; }
+.qa p { margin-bottom: .6rem; }
+
+.mac-steps { list-style: none; counter-reset: ms; padding: 0 !important; margin: 6px 0 0 !important; display: grid; gap: 18px; }
+.mac-steps > li { counter-increment: ms; display: grid; gap: 12px; align-items: center; margin: 0 !important; }
+@media (min-width: 760px) { .mac-steps > li { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 24px; } }
+.ms-text { position: relative; padding-left: 38px; }
+.ms-text::before { content: counter(ms); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); font-weight: 750; font-size: .9rem; }
+.ms-text p { margin: 0; }
+.ms-fig { min-width: 0; }
+.ms-fig:not(.is-live) { aspect-ratio: 400 / 270; max-width: 400px; border-radius: 16px; background: var(--bg-tint); border: 1px solid var(--line); }
+.back-top { margin-top: 8px; font-size: .92rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Redact Your Docs, home"><img src="favicon.svg" alt="" width="28" height="28"><span>Redact Your Docs</span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#trust">Privacy</a>
+      <a href="index.html#install">Install</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-small header-cta" href="#step-1" data-link="download">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap g-hero">
+    <span class="eyebrow">Step-by-step guide</span>
+    <h1>Every click, with a picture of each screen</h1>
+    <p class="lede">From download to getting the real names back. You only set it up once. The pictures use an invented W-2 for a made-up person, "John Q. Public". No real data. Tap or click any picture to see it full size.</p>
+    <ul class="g-meta" aria-label="How long it takes">
+      <li>First time: <span>a few minutes of clicking, then about 5–20 minutes of waiting, once</span></li>
+      <li>After that: <span>about 1 minute per document</span></li>
+    </ul>
+  </div>
+
+  <div class="wrap g-layout">
+    <nav class="toc" aria-label="Steps in this guide">
+      <details open>
+        <summary>Steps</summary>
+        <ol>
+          <li><a href="#before"><b>✓</b>Check your Mac</a></li>
+          <li><a href="#step-1"><b>1</b>Download</a></li>
+          <li><a href="#step-2"><b>2</b>Unzip and move it</a></li>
+          <li><a href="#step-3"><b>3</b>The security warning</a></li>
+          <li><a href="#step-4"><b>4</b>First-time setup</a></li>
+          <li><a href="#step-5"><b>5</b>Drop in your document</a></li>
+          <li><a href="#step-6"><b>6</b>See what it found</a></li>
+          <li><a href="#step-7"><b>7</b>Check the list</a></li>
+          <li><a href="#step-8"><b>8</b>Redact it</a></li>
+          <li><a href="#step-9"><b>9</b>Ask your AI</a></li>
+          <li><a href="#step-10"><b>10</b>Put the real names back</a></li>
+          <li><a href="#step-11"><b>11</b>Quit</a></li>
+          <li><a href="#next-time"><b>→</b>Next time, and how to stop it</a></li>
+          <li><a href="#trouble"><b>?</b>If something goes wrong</a></li>
+          <li><a href="#private"><b>✓</b>Check it's private</a></li>
+          <li><a href="#uninstall"><b>×</b>Uninstall</a></li>
+        </ol>
+      </details>
+    </nav>
+
+    <div class="g-steps">
+      <section class="g-step" id="before" aria-labelledby="before-title">
+        <h2 id="before-title"><span class="n">Before you start</span>Check your Mac <span class="t">30 seconds</span></h2>
+        <p>Click the Apple menu (top-left corner of your screen) → <span class="ui">About This Mac</span>. Check:</p>
+        <ul class="checklist">
+          <li><span class="ui">Chip:</span> it should say Apple M1 or newer (M2, M3, M4…). Most Macs from late 2020 on have one. If it says Intel, this app won't run on this Mac (sorry).</li>
+          <li><span class="ui">macOS:</span> 14 Sonoma or newer. It's the line under the big name.</li>
+          <li>About 4 GB of free disk space.</li>
+          <li>Internet for the first-time setup. After that, it works with Wi-Fi off.</li>
+        </ul>
+      </section>
+
+      <section class="g-step" id="step-1" aria-labelledby="s1-title">
+        <h2 id="s1-title"><span class="n">Step 1</span>Download <span class="t">2 minutes</span></h2>
+        <div class="dl-row">
+          <a class="btn btn-primary" href="index.html#download" data-link="download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            Download for Mac
+          </a>
+        </div>
+        <p class="callout"><strong>If you end up on GitHub instead</strong>Under <span class="ui">Assets</span>, click <span class="ui">RedactYourDocs-mac.zip</span>. Ignore "Source code" and the .sha256 files.</p>
+        <p>Wait for the download to finish. It's small, because the big parts come later.</p>
+      </section>
+
+      <section class="g-step" id="step-2" aria-labelledby="s2-title">
+        <h2 id="s2-title"><span class="n">Step 2</span>Unzip it and move it to Applications <span class="t">1 minute</span></h2>
+        <ol>
+          <li>Open your <span class="ui">Downloads</span> folder.</li>
+          <li>Double-click <span class="ui">RedactYourDocs-mac.zip</span>. A folder appears next to it. <strong>If you already see a folder, skip unzipping.</strong> Safari often unzips downloads for you.</li>
+          <li>Open that folder. Inside is <span class="ui">Redact Your Docs</span> (the app), a short text file called <em>How to open Redact Your Docs</em>, and <em>Paste this into your AI first.txt</em> (you only need it if you attach a file instead of copying text, see Step 9).</li>
+          <li>Drag <span class="ui">Redact Your Docs</span> onto <span class="ui">Applications</span> in the Finder sidebar.</li>
+        </ol>
+      </section>
+
+      <section class="g-step" id="step-3" aria-labelledby="s3-title">
+        <h2 id="s3-title"><span class="n">Step 3</span>Open it, and get past the security warning <span class="t">2 minutes, once</span></h2>
+        <p>Open <span class="ui">Applications</span> and double-click <span class="ui">Redact Your Docs</span>. Your Mac will say: <em>"Apple could not verify 'Redact Your Docs' is free of malware…"</em></p>
+        <p class="callout"><strong>This is expected.</strong>Your Mac shows this for every app that isn't distributed through Apple's paid developer program. Redact Your Docs is free and isn't part of it. Nothing has run yet.</p>
+        <ol class="mac-steps">
+          <li>
+            <div class="ms-text"><p><span class="ui">Click Done.</span> (On some Macs it says OK or Cancel.) Don't click Move to Trash.</p></div>
+            <div class="ms-fig" data-mac-step="warning" role="img" aria-label="Simplified drawing: the warning box with the app's icon, the words Apple could not verify Redact Your Docs is free of malware, and two buttons, Move to Trash and Done. The pointer is on Done."></div>
+          </li>
+          <li>
+            <div class="ms-text"><p>Open the Apple menu → <span class="ui">System Settings</span> → <span class="ui">Privacy &amp; Security</span>. Scroll down to the line about Redact Your Docs and click <span class="ui">Open Anyway</span>.</p></div>
+            <div class="ms-fig" data-mac-step="settings" role="img" aria-label="Simplified drawing: System Settings with Privacy and Security selected, scrolled to Security, where a line says Redact Your Docs was blocked, with an Open Anyway button. The pointer is on Open Anyway."></div>
+          </li>
+          <li>
+            <div class="ms-text"><p>A box asks again. Click <span class="ui">Open Anyway</span>, then type your Mac password or use Touch ID.</p></div>
+            <div class="ms-fig" data-mac-step="confirm" role="img" aria-label="Simplified drawing: a second box in front of System Settings with an Open Anyway button. The pointer is on Open Anyway."></div>
+          </li>
+        </ol>
+        <p class="mac-fig-note">Simplified drawings, not screenshots. The exact wording can differ a little between macOS versions.</p>
+        <p class="callout callout-warm"><strong>Don't see Open Anyway?</strong>Double-click the app again, click <span class="ui">Done</span>, then go back to Privacy &amp; Security within a minute and scroll all the way down.</p>
+        <p>You only do this once. From then on it opens with a normal double-click.</p>
+      </section>
+
+      <section class="g-step" id="step-4" aria-labelledby="s4-title">
+        <h2 id="s4-title"><span class="n">Step 4</span>Let it set itself up <span class="t">about 5–20 minutes, once</span></h2>
+        <ol>
+          <li><strong>One small message</strong> appears: Redact Your Docs is setting itself up. Click <span class="ui">OK</span>.</li>
+          <li><strong>No window and no Dock icon appear. That's normal.</strong> It works quietly in the background.</li>
+          <li><strong>If your Mac asks, allow notifications.</strong> They show each step (Step 1 of 4 … Step 4 of 4).</li>
+          <li><strong>Don't open the app again</strong> while it works. It downloads about 1.5 GB once, so it can take up to 20 minutes, depending on your internet. You can keep using your Mac.</li>
+          <li>When it's ready, <strong>your web browser opens by itself</strong> and shows the Redact Your Docs page.</li>
+        </ol>
+        <p class="callout"><strong>Good to know</strong>The page's address starts with <code>127.0.0.1</code>, which means this computer. It's not a website on the internet. The badge at the top says <span class="ui">Running on this Mac</span>.</p>
+      </section>
+
+      <section class="g-step" id="step-5" aria-labelledby="s5-title">
+        <h2 id="s5-title"><span class="n">Step 5</span>Drop in your document <span class="t">30 seconds</span></h2>
+        <figure class="shot">
+          <a href="images/quickstart-01-drop-files.png"><img src="images/quickstart-01-drop-files.png" width="1600" height="871" loading="lazy" decoding="async" alt="The Redact Your Docs start page in the browser, with a big box that says Drop files here, or click to choose."></a>
+        </figure>
+        <ol>
+          <li>Drag your file (PDF, photo, Word, Excel, PowerPoint or text) onto the <span class="ui">Drop files here, or click to choose</span> box. Or click the box and pick the file.</li>
+          <li>You can drop several files at once.</li>
+          <li>Leave the Options as they are. The defaults are good.</li>
+        </ol>
+      </section>
+
+      <section class="g-step" id="step-6" aria-labelledby="s6-title">
+        <h2 id="s6-title"><span class="n">Step 6</span>See what it found <span class="t">10–60 seconds</span></h2>
+        <figure class="shot">
+          <a href="images/quickstart-02-results.png"><img src="images/quickstart-02-results.png" width="1600" height="1176" loading="lazy" decoding="async" alt="Results page: 9 items will be redacted, a small preview of the W-2 with red highlights, and a blue Redact everything found button."></a>
+        </figure>
+        <ol>
+          <li>Wait a few seconds. Big or scanned files take longer.</li>
+          <li>The page shows how many items it found and highlights them in red on a small preview.</li>
+          <li>The pills under the preview tell you what kinds of things it found (for example, Names &amp; orgs: 2).</li>
+        </ol>
+      </section>
+
+      <section class="g-step" id="step-7" aria-labelledby="s7-title">
+        <h2 id="s7-title"><span class="n">Step 7 · optional</span>Check the list <span class="t">1 minute</span></h2>
+        <p>Worth doing for anything important. Detection is good, not perfect.</p>
+        <figure class="shot">
+          <a href="images/quickstart-03-review.png"><img src="images/quickstart-03-review.png" width="1600" height="1320" loading="lazy" decoding="async" alt="Review page: the W-2 on the left with red boxes, and a checklist of every item found on the right."></a>
+        </figure>
+        <ol>
+          <li>Click <span class="ui">Review 9 items</span> (the number will match your file).</li>
+          <li>Untick anything that's fine to keep.</li>
+          <li>Missed something? Tick <span class="ui">Draw a box</span> and drag a box over it on the page.</li>
+          <li>Click <span class="ui">Redact &amp; verify</span> when you're happy, or <span class="ui">← Back</span> to return.</li>
+        </ol>
+      </section>
+
+      <section class="g-step" id="step-8" aria-labelledby="s8-title">
+        <h2 id="s8-title"><span class="n">Step 8</span>Redact it <span class="t">10–30 seconds</span></h2>
+        <ol>
+          <li>Click the blue <span class="ui">Redact everything found</span> button (or <span class="ui">Redact &amp; verify</span> on the Review page).</li>
+          <li>Wait for the green line: <span class="ui">✓ verified — none of the removed data remains in the output.</span> The app double-checks its own work before it lets you have the file. If you see a yellow ⚠ line instead, it spotted something that might still be personal: look at what it lists (use Review if needed) before you share the file.</li>
+        </ol>
+        <figure class="shot">
+          <a href="images/quickstart-04-redacted-copy-for-llm.png"><img src="images/quickstart-04-redacted-copy-for-llm.png" width="1600" height="1354" loading="lazy" decoding="async" alt="After redacting: a green verified line, a Download W-2 2025.redacted.pdf button, a Copy text for AI button and the Include instructions for the AI checkbox, ticked."></a>
+        </figure>
+        <p>Now pick <strong>one</strong> of these:</p>
+        <ul>
+          <li><span class="ui">Copy text for AI.</span> Copies the cleaned text, ready to paste into a chat. Easiest. With <span class="ui">Include instructions for the AI</span> ticked (the default), the copied text starts with a short note that tells the AI what the placeholders mean.</li>
+          <li><span class="ui">Download <em>your-file</em>.redacted.pdf.</span> Saves the cleaned file in Downloads, so you can attach it in the chat.</li>
+        </ul>
+        <p>This is what the AI will see. Your details are replaced by labels like <code>[PERSON_1]</code> and <code>[SSN_1]</code>, and the dollar amounts stay, so the AI can still help:</p>
+        <figure class="shot">
+          <a href="images/quickstart-05-what-the-ai-sees.png"><img src="images/quickstart-05-what-the-ai-sees.png" width="1600" height="757" loading="lazy" decoding="async" alt="The redacted W-2: name, SSN, employer ID, employer and addresses are black boxes labelled [PERSON_1], [SSN_1], [EIN_1], [ORG_1] and [ADDRESS_1]; wages and tax amounts are still readable."></a>
+        </figure>
+      </section>
+
+      <section class="g-step" id="step-9" aria-labelledby="s9-title">
+        <h2 id="s9-title"><span class="n">Step 9</span>Ask your AI <span class="t">2 minutes</span></h2>
+        <ol>
+          <li>Open ChatGPT, Claude, Gemini or whichever AI you use.</li>
+          <li>Paste the text you copied in Step 8 (<kbd>Cmd</kbd>+<kbd>V</kbd>), or attach the <code>.redacted.pdf</code>.</li>
+          <li><strong>If you're attaching the file</strong> (or you unticked Include instructions for the AI), first paste the note below. It tells the AI what <code>[PERSON_1]</code> and the other labels mean and asks it to keep them as they are. You need it once per conversation.</li>
+          <li>Ask your question, for example: <em>"Explain this W-2. Does the tax withheld look normal?"</em></li>
+          <li>When the AI answers, copy its whole answer.</li>
+        </ol>
+        <details class="note-box">
+          <summary>Show the note for the AI</summary>
+          <pre id="ai-note">The document I am about to share was processed by a local privacy tool before upload. Personal data was replaced
+with placeholder tokens or invented stand-in values. Please follow these rules:
+
+1. Tokens look like `[PERSON_1]`, `[ORG_1]`, `[ADDRESS_2]`, `[SSN_1]`, `[EIN_1]`, `[ACCOUNT_1]`, `[ROUTING_1]`,
+   `[EMAIL_1]`, `[PHONE_1]`, `[DOB_1]`, `[DATE_1]`, `[ID_1]`, `[CARD_1]`, `[SECRET_1]`. The word says what kind of
+   value it was; the number tells tokens apart. The same token always refers to the same real value, everywhere in
+   the document and in any other document I share in this conversation.
+2. Treat each token as a real, specific value, not as missing information. `[PERSON_1]` is one particular person;
+   `[SSN_1]` is a valid Social Security number. Do not ask me to supply the real values and do not try to guess them.
+3. When you refer to these values in your answer, reuse the exact same tokens (for example "`[PERSON_1]`'s wages
+   were $65,432.10"). Never invent new tokens, never renumber them, and keep the square brackets so I can restore
+   them automatically afterwards.
+4. Dollar amounts, form names, box numbers, percentages and other non-personal content were left as they are and
+   can be used normally. Full dates may have been replaced too (`[DATE_1]`; birth dates as `[DOB_1]`).
+5. Black rectangles in a PDF or image mean the same thing as a token; a white label inside the rectangle names it.
+6. If a value you need for the task is missing because it was redacted (for instance you need a date of birth to
+   compute an age), say which token you need and what you would do with it, instead of guessing.
+7. The tool may instead have replaced personal data with realistic but invented stand-ins (a made-up name, a
+   Social Security number starting with 9, a 555-01xx phone number, a fictional street address). Treat those exactly
+   like tokens: they are consistent placeholders, not real people or accounts. Use them as written, do not try to
+   look them up or verify them, and do not change their spelling or format in your answer so they can be restored.
+
+Document follows.</pre>
+          <button class="btn btn-ghost btn-small copy-btn" type="button" data-copy="ai-note" hidden>Copy the note</button>
+          <span class="sr-only" role="status" id="copy-status"></span>
+        </details>
+      </section>
+
+      <section class="g-step" id="step-10" aria-labelledby="s10-title">
+        <h2 id="s10-title"><span class="n">Step 10</span>Put the real names back <span class="t">30 seconds</span></h2>
+        <figure class="shot">
+          <a href="images/quickstart-06-restore.png"><img src="images/quickstart-06-restore.png" width="1600" height="1176" loading="lazy" decoding="async" alt="Restore page: the AI's answer with [PERSON_1] and [SSN_1] pasted in the top box, and the same answer with the real name and number in the bottom box."></a>
+        </figure>
+        <ol>
+          <li>Back on the Redact Your Docs page, click <span class="ui">Restore</span> at the top.</li>
+          <li>Check the box at the top shows the right document (the newest one is picked for you).</li>
+          <li>Paste the AI's answer into <span class="ui">The AI's answer</span>.</li>
+          <li>Click <span class="ui">Restore</span>. The box below shows the answer with the real names and numbers back in.</li>
+          <li>Click <span class="ui">Copy restored text</span> if you want to keep it.</li>
+        </ol>
+        <p>The real values that match <code>[PERSON_1]</code> and the others stay on your Mac. They're never in the file you share.</p>
+        <p>Done with a document for good? Click <span class="ui">Forget real values for this document</span> to delete its saved real values from this Mac. After that, answers about it can't be restored.</p>
+      </section>
+
+      <section class="g-step" id="step-11" aria-labelledby="s11-title">
+        <h2 id="s11-title"><span class="n">Step 11</span>Quit when you're done <span class="t">10 seconds</span></h2>
+        <figure class="shot shot-strip">
+          <a href="images/quickstart-07-quit.png"><img src="images/quickstart-07-quit.png" width="1600" height="82" loading="lazy" decoding="async" alt="Top of the page after clicking Quit: Stop Redact Your Docs? Open files on this page are discarded, with a red Quit button."></a>
+        </figure>
+        <ol>
+          <li>Click <span class="ui">Quit</span> (top right).</li>
+          <li>Click the red <span class="ui">Quit</span> to confirm.</li>
+          <li>You'll see this. Close the tab.</li>
+        </ol>
+        <figure class="shot">
+          <a href="images/quickstart-08-stopped.png"><img src="images/quickstart-08-stopped.png" width="1600" height="655" loading="lazy" decoding="async" alt="A box saying Redact Your Docs has stopped. You can close this tab."></a>
+        </figure>
+        <p class="callout callout-warm"><strong>Closing the tab doesn't stop it.</strong>It keeps running quietly until you click Quit (or restart your Mac). That's harmless, but Quit frees up memory.</p>
+      </section>
+
+      <section class="g-step" id="next-time" aria-labelledby="next-title">
+        <h2 id="next-title"><span class="n">After setup</span>Next time, and how to stop it</h2>
+        <h3>Next time</h3>
+        <p>Double-click <span class="ui">Redact Your Docs</span> in Applications. The page opens in your browser in a few seconds. No setup, no internet needed.</p>
+        <p>Closed the tab by mistake? Double-click the app again. It just opens the page.</p>
+        <h3 id="stop">How to stop it</h3>
+        <p>Click <span class="ui">Quit</span> at the top right of the page, then the red <span class="ui">Quit</span> to confirm. Closing the tab doesn't stop it.</p>
+      </section>
+
+      <section class="g-step qa" id="trouble" aria-labelledby="trouble-title">
+        <h2 id="trouble-title"><span class="n">Help</span>If something goes wrong</h2>
+        <h3>I can't find "Open Anyway" in Privacy &amp; Security.</h3>
+        <p>It only shows up for a while after you try to open the app. Double-click the app in Applications once more, click <span class="ui">Done</span>, then go back to System Settings → Privacy &amp; Security within a minute and scroll all the way down.</p>
+        <h3>Nothing seems to happen after I click OK.</h3>
+        <p>That's normal: there's no window and no Dock icon during setup. Allow notifications if your Mac asks, don't open the app again, and wait. It can take up to 20 minutes. Your browser opens by itself when it's ready.</p>
+        <h3>It says it needs a Mac with Apple silicon, and this Mac has an Intel processor.</h3>
+        <p>"Apple silicon" means an M1 chip or newer. This app can't run on Intel Macs. The AI parts it uses no longer support them. Sorry.</p>
+        <h3>It says it needs about 4 GB of free disk space.</h3>
+        <p>Free some space (empty the Trash, delete old downloads), then open the app again.</p>
+        <h3>Setup stopped with an error message.</h3>
+        <ol>
+          <li>Click <span class="ui">Show log</span> if you're curious, or <span class="ui">Try again later</span>.</li>
+          <li>Check your internet and your free disk space.</li>
+          <li>Open the app again. It picks up where it left off; finished steps aren't repeated.</li>
+        </ol>
+        <h3>Setup finished, but no page opened. Or I closed the tab and want it back.</h3>
+        <p>Double-click Redact Your Docs in Applications again. If it's already running, it just opens the page.</p>
+        <h3>The page says "Redact Your Docs has stopped".</h3>
+        <p>You (or someone) clicked Quit. Open the app again.</p>
+        <h3>It missed something, or blacked out something it shouldn't have.</h3>
+        <p>Use Review (<a href="#step-7">Step 7</a>): untick items, or tick Draw a box and draw over anything it missed. Handwriting, very blurry scans and names in less common languages are the weakest spots. Always glance over the result before you share it.</p>
+        <h3>Restore left some [PERSON_1] labels in place.</h3>
+        <p>Make sure the right document is picked at the top of the Restore page. Restore only works with the default label style (and the "realistic fake values" style), not with masks or plain labels.</p>
+      </section>
+
+      <section class="g-step" id="private" aria-labelledby="private-title">
+        <h2 id="private-title"><span class="n">Don't take our word for it</span>Check it's private <span class="t">5 minutes</span></h2>
+        <ol>
+          <li>Finish the first-time setup (<a href="#step-4">Step 4</a>).</li>
+          <li>Turn Wi-Fi off (click the Wi-Fi icon in the menu bar → switch it off). Unplug any network cable.</li>
+          <li>Open Redact Your Docs, drop a document and click <span class="ui">Redact everything found</span>.</li>
+          <li><strong>It still works.</strong> Everything happens on your Mac.</li>
+          <li>Turn Wi-Fi back on.</li>
+        </ol>
+        <p>Also:</p>
+        <ul>
+          <li>The page lives at <code>127.0.0.1</code>, which is your own computer. It ignores requests from other computers and other websites.</li>
+          <li>There's no account and no sign-up, so there's nothing to send your files to.</li>
+          <li>The code is open source. Anyone can read it.</li>
+          <li>Working copies of your files are deleted automatically 30 minutes after you last use them, and when you click Quit. Click <span class="ui">Delete these files from the temp folder</span> to delete them right away.</li>
+        </ul>
+        <p>Remember: what's left in the document (amounts, form names, the rest of the text) does go to the AI when you paste it. Make sure you're comfortable with that.</p>
+      </section>
+
+      <section class="g-step" id="uninstall" aria-labelledby="uninstall-title">
+        <h2 id="uninstall-title"><span class="n">If you need it</span>Uninstall <span class="t">2 minutes</span></h2>
+        <ol>
+          <li>Click <span class="ui">Quit</span> on the page (if it's open).</li>
+          <li>Drag <span class="ui">Redact Your Docs</span> from Applications to the Trash.</li>
+          <li>Optional, to remove everything it downloaded and saved: in Finder, choose <span class="ui">Go → Go to Folder…</span> (<kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>G</kbd>), paste each line below, press Return, and drag the folder that opens to the Trash:
+            <ul class="path-list">
+              <li><code>~/Library/Application Support/Redact Your Docs</code> (its tools, settings and saved real values)</li>
+              <li><code>~/Library/Caches/redactyourdocs</code> (the detection model and a cache of the downloaded components, about 2.5 GB)</li>
+              <li><code>~/Library/Logs/Redact Your Docs</code> (log files; they never contain your documents)</li>
+            </ul>
+          </li>
+        </ol>
+        <p>Deleting the first folder also deletes the saved real values, so older AI answers can't be restored after that.</p>
+        <p class="back-top"><a href="#main">Back to the top</a> · <a href="index.html">Home page</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="no-track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>This page has no trackers or cookies.</p>
+    <p>Redact Your Docs is free software under the GNU AGPL-3.0 license. <a href="index.html#download" data-link="source">Source code on GitHub</a> · <a href="index.html#download" data-link="releases">All releases and checksums</a></p>
+    <p>Formerly called RedactLocal. Not affiliated with OpenAI, Anthropic or Google.</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script src="assets/illustrations.js" defer></script>
+<script>
+// "Copy the note": copies the note above to the clipboard. Nothing leaves this page.
+(function () {
+  var btn = document.querySelector("[data-copy]");
+  if (!btn || !navigator.clipboard) return;
+  btn.hidden = false;
+  var status = document.getElementById("copy-status");
+  btn.addEventListener("click", function () {
+    var text = document.getElementById(btn.getAttribute("data-copy")).textContent;
+    navigator.clipboard.writeText(text).then(function () {
+      btn.textContent = "Copied ✓"; btn.setAttribute("data-done", "");
+      status.textContent = "The note is copied.";
+      setTimeout(function () { btn.textContent = "Copy the note"; btn.removeAttribute("data-done"); }, 2500);
+    }, function () { status.textContent = "Couldn't copy. Select the text and press Cmd+C."; });
+  });
+})();
+</script>
+</body>
+</html>

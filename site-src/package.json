@@ -1,0 +1,22 @@
+{
+  "name": "redactyourdocs-site-illustrations",
+  "private": true,
+  "type": "module",
+  "description": "Builds the website's product illustrations (Stageshow kit, React) into self-contained files in ../docs/assets. No CDN, no external requests at runtime.",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.5"
+  }
+}

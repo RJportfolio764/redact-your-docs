@@ -1,0 +1,91 @@
+# Pushing a tag like v0.2.0 runs the tests, builds the Mac zip and publishes a GitHub Release with the zip and its
+# SHA-256 attached, twice: RedactYourDocs-<version>-mac.zip and the same file as RedactYourDocs-mac.zip, so that
+# https://github.com/<owner>/<repo>/releases/latest/download/RedactYourDocs-mac.zip always serves the newest one. The tag must match the version in pyproject.toml (tag v0.2.0 ↔ version = "0.2.0").
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and publish the Mac release
+    runs-on: macos-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write          # create the release and upload its files
+    env:
+      UV_PYTHON: "3.12"
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Tag matches the version in pyproject.toml
+        id: version
+        run: |
+          VERSION="$(scripts/make_release.sh --version)"
+          TAG="${GITHUB_REF_NAME}"
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Tag $TAG does not match pyproject.toml version $VERSION (expected tag v$VERSION). Delete the tag, fix one of them, and tag again."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Releasing $VERSION from tag $TAG"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2     # setup-uv publishes no floating major tag; bump deliberately
+        with:
+          version: "0.13.12"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install dependencies
+        run: uv sync --frozen --all-groups
+
+      - name: Tests (ML tests skip themselves)
+        run: uv run --frozen pytest -p no:warnings
+
+      - name: Smoke test (real server, no ML model)
+        run: uv run --frozen python scripts/smoke_test.py
+
+      - name: Build the Mac zip
+        id: build
+        run: scripts/make_release.sh dist
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZIP: ${{ steps.build.outputs.zip }}
+          SHA_FILE: ${{ steps.build.outputs.sha256_file }}
+          STABLE_ZIP: ${{ steps.build.outputs.stable_zip }}
+          STABLE_SHA_FILE: ${{ steps.build.outputs.stable_sha256_file }}
+          NOTES: ${{ steps.build.outputs.notes }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          PRE=""
+          case "$VERSION" in *-*|*a*|*b*|*rc*) PRE=1 ;; esac   # 1.0.0-beta.1, 1.0.0b1, 1.0.0rc1
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists: replacing its files and notes"
+            gh release upload "$TAG" "$ZIP" "$SHA_FILE" "$STABLE_ZIP" "$STABLE_SHA_FILE" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$TAG" --notes-file "$NOTES" --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" "$ZIP" "$SHA_FILE" "$STABLE_ZIP" "$STABLE_SHA_FILE" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Redact Your Docs $VERSION" \
+              --notes-file "$NOTES" \
+              --verify-tag ${PRE:+"--prerelease"}
+          fi
+          echo "### Released Redact Your Docs $VERSION" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,67 @@
+/* Simplified macOS drawings for the "Open Anyway" steps. macOS-like tokens, cool grays. */
+
+.ryd-mac .ss-stage {
+  --ss-accent: #0a6cdf;
+  --ss-accent-2: #0a6cdf;
+  --ss-radius-md: 7px;
+  --ss-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mk-alert: #f2f2f4;
+  --mk-sel: #dcdce0;
+  --mk-ink: #1d1d1f;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--ss-well);
+}
+.ryd-mac .ss-stage[data-theme="dark"] {
+  --ss-accent: #2f80ed;
+  --ss-accent-2: #2f80ed;
+  --mk-alert: #2c2c30;
+  --mk-sel: #3d3d43;
+  --mk-ink: #f2f2f3;
+}
+
+.ryd-mac .ss-window { position: absolute; box-shadow: var(--ss-shadow-hero); }
+.ryd-mac .ss-window[data-receded] { box-shadow: var(--ss-shadow-window); }
+
+.mk-appicon { display: block; width: 22px; height: 22px; flex: none; }
+
+/* Finder list */
+.mk-finder__body { background: var(--ss-surface); overflow: hidden; }
+.mk-list { padding: 8px 10px; display: grid; gap: 2px; }
+.mk-li { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 10px; border-radius: 6px; font-size: 12.5px; color: var(--ss-text-strong); white-space: nowrap; }
+.mk-li[data-selected] { background: var(--mk-sel); font-weight: 500; }
+.mk-li__icon { width: 20px; height: 20px; border-radius: 5px; background: var(--ss-ink-3); flex: none; }
+
+/* An alert, as macOS draws one: icon, bold text, stacked buttons */
+.mk-alert {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px 12px 18px;
+  border-radius: 14px;
+  background: var(--mk-alert);
+  box-shadow: var(--ss-shadow-satellite);
+  text-align: center;
+}
+.mk-alert .mk-appicon { width: 40px; height: 40px; margin-bottom: 2px; }
+.mk-alert__text { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--mk-ink); }
+.mk-alert__bars { display: grid; justify-items: center; gap: 7px; margin: 2px 0 4px; }
+.mk-alert__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 4px; }
+.mk-alert .mk-btn { width: 100%; justify-content: center; padding-left: 6px; padding-right: 6px; font-size: 11.5px; }
+
+/* System Settings */
+.mk-side { display: grid; align-content: start; gap: 4px; padding: 6px 8px; }
+.mk-side__row { display: flex; align-items: center; gap: 7px; height: 24px; padding: 0 6px; border-radius: 6px; font-size: 11px; color: var(--ss-text-strong); white-space: nowrap; }
+.mk-side__row[data-selected] { background: var(--mk-sel); font-weight: 500; }
+.mk-side__icon { width: 14px; height: 14px; border-radius: 4px; background: var(--ss-ink-4); flex: none; }
+.mk-side__icon[data-on] { background: #3d7ee6; }
+.mk-settings__body { background: var(--ss-surface); overflow: hidden; position: relative; }
+.mk-pane { display: grid; gap: 8px; width: 222px; padding: 14px 16px; }
+.mk-pane__title { font-size: 13px; font-weight: 700; color: var(--ss-text-strong); }
+.mk-pane__label { margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--ss-text); }
+.mk-group { display: grid; gap: 8px; padding: 10px 12px; border-radius: 9px; background: var(--ss-canvas); border: 1px solid var(--ss-line); }
+.mk-group--msg { justify-items: start; gap: 6px; }
+.mk-msg { font-size: 12px; color: var(--mk-ink); line-height: 1.35; }
+.mk-scroll { position: absolute; right: 4px; top: 40px; width: 5px; height: 46px; border-radius: 3px; background: var(--ss-ink-5); }
