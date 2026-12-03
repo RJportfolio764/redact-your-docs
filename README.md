@@ -1,13 +1,20 @@
 # Redact Your Docs
 
-**Remove personal info from documents on your Mac before using AI.**
+**Redact your data locally, before you upload it to an AI site.**
 
-Redact Your Docs is a free, open-source Mac app. It finds names, Social Security numbers, account numbers, addresses and
-other personal details in your documents and swaps them for placeholders like `[PERSON_1]`, on your own computer, before
-you ask ChatGPT, Claude or Gemini about them. The AI can still follow the document, and dollar amounts on tax forms
-stay. When the AI answers, paste its reply back into Redact Your Docs and **Restore** puts the real names back.
+Redact Your Docs is a free, open-source Mac app. Want ChatGPT, Claude or Gemini to explain a tax form, bank statement
+or medical bill? First, Redact Your Docs takes out the names, Social Security numbers, account numbers and addresses,
+on your own Mac. Then you paste or upload the clean copy. Each detail becomes a placeholder like `[PERSON_1]`, so the
+AI can still follow the document, and dollar amounts on tax forms stay.
 
-**Everything happens on your device.** Names, companies and addresses are found by a local AI model, [GLiNER2 PII](https://huggingface.co/fastino/gliner2-privacy-filter-PII-multi) (open source, by Fastino, Apache-2.0). It's downloaded once during setup (about 1.2 GB) and then runs offline on your Mac's own processor. Scans and photos are read with Apple Vision, built into macOS; faces are found with YuNet (OpenCV); numbers like SSNs and bank accounts are caught by pattern rules. After setup, nothing needs the internet, and that's the whole point of the tool.
+**A local AI model does the work, offline.** Names, companies and addresses are found by
+[GLiNER2 PII](https://huggingface.co/fastino/gliner2-privacy-filter-PII-multi), an open-source AI model by Fastino
+(Apache-2.0). It's downloaded once during setup (about 1.2 GB), then runs on your Mac's own processor with Wi-Fi off.
+Scans and photos are read with Apple Vision, built into macOS; faces are found with YuNet (OpenCV); numbers like SSNs
+and bank accounts are caught by pattern rules. Your documents are never sent anywhere to be redacted.
+
+**Optional:** if you want, paste the AI's answer into **Restore** and the real names go back in, on your Mac. Most
+people won't need this.
 
 Formerly called RedactLocal: on first start it moves your existing presets, restore maps and downloaded models over.
 
@@ -18,7 +25,7 @@ Formerly called RedactLocal: on first start it moves your existing presets, rest
 3. **The first time only:** if your Mac says it can't check the app, click **Done**, then open
    **System Settings → Privacy & Security** and click **Open Anyway**.
 4. **Wait for the one-time setup** (about 5–20 minutes; it downloads the local AI model and tools, about 1.5 GB, once). Your browser then opens the page.
-5. **Drop a file → Redact → copy it to your AI → paste the answer into Restore.** Click **Quit** when you're done.
+5. **Drop a file → Redact → paste or upload the clean copy to your AI site.** Click **Quit** when you're done.
 
 Step-by-step with pictures: [QUICKSTART.md](QUICKSTART.md). Note for your AI chat: [PASTE-INTO-YOUR-AI.md](PASTE-INTO-YOUR-AI.md).
 
@@ -57,8 +64,8 @@ Mac only for now; Windows is planned. Watch this repository to hear when it's re
   XMP, comments, links, JavaScript, embedded files, bookmarks, layers and form fields are stripped.
 - **AI-friendly output:** consistent placeholders (`[PERSON_1]`, `[SSN_1]`), realistic fake values, or partial masks
   (`***-**-1234`), plus **Copy text for AI** (with the note for the AI in front, unless you untick it).
-  **Restore** puts real values back (placeholders and fake values); the key
-  for that never leaves your Mac.
+  Optional **Restore** puts real values back into the AI's answer (placeholders and fake values); the key for that
+  never leaves your Mac.
 - **Saved presets:** named option sets, including a built-in "Tax return for AI".
 - **Self-check:** every output file is re-opened and checked (text streams, pixels, a fresh OCR pass, a leftover scan). A file
   that still contains something it removed is withheld.
