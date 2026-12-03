@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redact Your Docs: remove personal info before using AI</title>
-<meta name="description" content="Remove personal info from documents on your Mac before using AI. A local AI model does the finding, offline on your device. Free and open source.">
+<title>Redact Your Docs: redact on your Mac before you upload to AI</title>
+<meta name="description" content="Remove names, Social Security numbers and account numbers on your own Mac, before you upload a document to ChatGPT, Claude or Gemini. A local AI model does it offline. Free and open source.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#e8e6e0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
@@ -71,6 +71,14 @@
 .frame .ui { white-space: nowrap; }
 .formerly { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; margin: 14px 0 0; }
 
+
+/* headline: "data" gets a highlighter mark (stays readable) */
+.hero h1 .strike { position: relative; z-index: 0; color: #111110; padding: 0 .04em; }
+.hero h1 .strike .bar { z-index: -1; background: var(--hi); top: .1em; bottom: .04em; left: -.02em; right: -.02em; box-shadow: none; display: block; }
+.hero h1 .strike .bar b { display: none; }
+.strike-note { font-family: var(--sans) !important; font-size: clamp(1.05rem, 1.6vw, 1.35rem) !important; letter-spacing: -.01em !important; color: var(--ink) !important; margin: -10px 0 30px !important; max-width: 30ch !important; line-height: 1.35; }
+.strike-note strong { font-weight: 600; }
+
 /* ================= BAND ================= */
 .band { background: var(--night); color: var(--on-night); border-bottom: 1px solid var(--night-line); margin-top: 56px; }
 .band .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 92px; gap: 16px; font-size: .78rem; }
@@ -133,6 +141,9 @@
 .bubble p { margin: 0; font-size: 1.02rem; }
 .legend-row { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; font-size: .86rem; color: var(--muted); }
 .legend-row > span { display: inline-flex; align-items: center; gap: 8px; }
+.opt { margin-top: 64px; }
+.opt .callout { max-width: 62ch; margin: 0; }
+.opt .restore { margin-top: 20px; }
 
 /* ================= DIAGRAMS (diagram-design) ================= */
 .dg-wrap { display: grid; gap: 64px; }
@@ -363,25 +374,25 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="hero-kicker"><span class="eyebrow">Free for Mac</span></div>
-          <h1 aria-label="Ask AI. Keep your name.">
-            <span class="ln" aria-hidden="true"><span>Ask AI.</span></span>
-            <span class="ln" aria-hidden="true"><span>Keep your</span></span>
-            <span class="ln" aria-hidden="true"><span><span class="strike">name<span class="bar"><b>[PERSON_1]</b></span></span>.</span></span>
+          <h1 aria-label="Redact your data locally.">
+            <span class="ln" aria-hidden="true"><span>Redact</span></span>
+            <span class="ln" aria-hidden="true"><span>your <span class="strike">data<span class="bar"></span></span></span></span>
+            <span class="ln" aria-hidden="true"><span>locally.</span></span>
           </h1>
-          <p class="strike-note"><span aria-hidden="true">↳ </span>That black bar is your name, swapped for a placeholder before the AI ever sees it.</p>
+          <p class="strike-note">On your Mac, <strong>before you upload it to an AI site.</strong></p>
           <div class="about">
             <span class="label">(About)</span>
-            <p class="lede">Want ChatGPT, Claude or Gemini to explain a tax form, bank statement, contract or medical bill? Redact Your Docs swaps names, Social Security numbers, account numbers and other personal details for placeholders first, on your own computer. When the AI answers, it puts the real names back.</p>
-            <p class="lede-2">It finds them with <strong>an AI model that runs on your Mac</strong>, downloaded once during setup. After that, everything happens <strong>offline, on your device</strong>. That's the whole point.</p>
+            <p class="lede">Want ChatGPT, Claude or Gemini to explain a tax form, bank statement or medical bill? First, this free app takes out the names, Social Security numbers and account numbers. Then you paste or upload the clean copy.</p>
+            <p class="lede-2">It uses <strong>an AI model that runs on your Mac</strong>. You download it once, at setup. Then it works <strong>with Wi-Fi off</strong>.</p>
             <div class="cta-row">
               <a class="btn btn-primary btn-big" href="#download" data-link="download">Download for Mac <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13"/><path d="m6 12 6 6 6-6"/></svg></span></a>
               <a class="guide-link" href="guide.html">Step-by-step guide with pictures <span aria-hidden="true">→</span></a>
             </div>
             <ul class="trust-line" aria-label="At a glance">
               <li>No account</li>
-              <li>Nothing to upload to</li>
-              <li class="yes">Local AI model, runs offline</li>
-              <li class="yes">Works with Wi-Fi off after setup</li>
+              <li>No subscription</li>
+              <li class="yes">Free</li>
+              <li class="yes">Open source</li>
             </ul>
           </div>
         </div>
@@ -396,7 +407,7 @@
             </picture>
           </div>
           <figcaption class="demo-cap">
-            <p id="demo-desc">Drawing of the app in your browser at 127.0.0.1 (this computer), with an invented W-2: the name, SSN, employer and address become placeholders like [PERSON_1] and [SSN_1], and Restore puts them back.</p>
+            <p id="demo-desc">Drawing of the app with an invented W-2. The name, SSN, employer and address become placeholders like [PERSON_1].</p>
             <button class="pause" type="button" id="demo-toggle" hidden><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><span>Pause animation</span></button>
           </figcaption>
         </figure>
@@ -406,16 +417,16 @@
         <div class="fr-dark">
           <span class="label">Check your Mac first · 30 seconds</span>
           <div>
-            <p>Apple menu → <span class="ui">About This Mac</span>. You need an <strong>Apple M1 chip or newer</strong> (M2, M3, M4…) and <strong>macOS 14 Sonoma</strong> or newer. Most Macs from late 2020 on qualify.</p>
+            <p>Apple menu → <span class="ui">About This Mac</span>. You need an <strong>Apple M1 chip or newer</strong> (M2, M3, M4…) and <strong>macOS 14 Sonoma</strong> or newer. Most Macs from late 2020 on work.</p>
           </div>
         </div>
         <div class="fr-light">
           <span class="label">Where it runs</span>
-          <div><div class="big">127.0.0.1</div><p>The address of your own computer. Not a website.</p></div>
+          <div><div class="big">Your Mac</div><p>It opens in your web browser, but it isn't a website.</p></div>
         </div>
         <div class="fr-light">
-          <span class="label">After setup</span>
-          <div><div class="big">Wi-Fi off</div><p>It still works. Try it.</p></div>
+          <span class="label">Then use it with</span>
+          <div><div class="big">Any AI site</div><p>ChatGPT, Claude, Gemini or another.</p></div>
         </div>
       </div>
       <p class="formerly">Formerly called RedactLocal · Apple Silicon · macOS 14+ · Free · Open source</p>
@@ -423,9 +434,9 @@
 
     <div class="band" aria-hidden="true">
       <div class="wrap wide">
-        <div class="l">On your Mac <span>· always</span></div>
+        <div class="l">Redact on your Mac <span>· first</span></div>
         <a class="c" href="#say" tabindex="-1"><i>↓</i>Scroll down</a>
-        <div class="r">Nothing uploaded by the app</div>
+        <div class="r">Then ask AI</div>
       </div>
     </div>
   </div>
@@ -434,8 +445,8 @@
     <div class="stage">
     <video class="wave" data-src="media/wave.mp4" poster="media/wave-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="wrap">
-      <p class="say" data-say>Your AI can read the W-2 for <span class="pii" data-tok="[PERSON_1]"><span class="real-v">John Q. Public</span><span class="tokv" aria-hidden="true">[PERSON_1]</span></span>, SSN <span class="pii" data-tok="[SSN_1]"><span class="real-v">536-22-1234</span><span class="tokv" aria-hidden="true">[SSN_1]</span></span>, at <span class="pii" data-tok="[ORG_1]"><span class="real-v">Acme Widgets</span><span class="tokv" aria-hidden="true">[ORG_1]</span></span>. It doesn't need to know who he is. So the name comes out first, on your Mac, and goes back in when the answer comes home.</p>
-      <p class="sub">Placeholders go out. Real names come back. <em>The AI model that finds them runs on your Mac, offline.</em></p>
+      <p class="say" data-say>AI can explain the W-2 for <span class="pii" data-tok="[PERSON_1]"><span class="real-v">John Q. Public</span><span class="tokv" aria-hidden="true">[PERSON_1]</span></span>, SSN <span class="pii" data-tok="[SSN_1]"><span class="real-v">536-22-1234</span><span class="tokv" aria-hidden="true">[SSN_1]</span></span>, at <span class="pii" data-tok="[ORG_1]"><span class="real-v">Acme Widgets</span><span class="tokv" aria-hidden="true">[ORG_1]</span></span>. It doesn't need to know who he is. So those details come out first, on your Mac.</p>
+      <p class="sub">Then you give the AI the clean copy. <em>The real details stay on your Mac.</em></p>
     </div>
     <div class="stage-meter" aria-hidden="true"><span>Redacting</span><i></i><span class="count" data-count>0 / 3</span></div>
     </div>
@@ -445,22 +456,21 @@
     <div class="wrap">
       <div class="section-head rv">
         <span class="eyebrow">How it works</span>
-        <h2 id="how-title">Three steps, all on your Mac</h2>
-        <p>The page opens in your browser, but it runs on your own computer, with a local AI model doing the finding. Nothing is uploaded by Redact Your Docs, and there's no account.</p>
+        <h2 id="how-title">Three steps. About a minute.</h2>
+        <p>Steps 1 and 2 happen on your Mac. Step 3 is the only time anything goes to AI.</p>
       </div>
       <ol class="steps rv">
         <li>
           <h3>Drop your file</h3>
-          <p>Drag a PDF, photo, Word, Excel or PowerPoint file onto the Redact Your Docs page.</p>
+          <p>Drag a PDF, photo, Word, Excel or PowerPoint file onto the page.</p>
         </li>
         <li>
           <h3>Check, then redact</h3>
-          <p>A local AI model on your Mac finds names, companies and addresses; built-in rules catch numbers like SSNs and bank accounts. It shows what it found. Untick anything that's fine to keep, or draw a box over something it missed, then click <span class="ui">Redact everything found</span>. It double-checks its own output before handing it to you.</p>
+          <p>It finds names, addresses, Social Security numbers, bank numbers and more. Untick anything you want to keep. Draw a box over anything it missed. Then click <span class="ui">Redact everything found</span>.</p>
         </li>
         <li>
-          <h3>Ask your AI, then Restore</h3>
-          <p>Click <span class="ui">Copy text for AI</span> and paste it into ChatGPT, Claude or Gemini. The copied text starts with a short note that tells the AI what the placeholders mean.</p>
-          <p>Paste the AI's answer into <span class="ui">Restore</span> to put the real names back.</p>
+          <h3>Ask AI with the clean copy</h3>
+          <p>Click <span class="ui">Copy text for AI</span>, then paste it into ChatGPT, Claude or Gemini. A short note at the top explains placeholders like <code>[PERSON_1]</code> to the AI. Or upload the cleaned file instead.</p>
         </li>
       </ol>
       <figure class="demo-video rv">
@@ -477,8 +487,8 @@
     <div class="wrap">
       <div class="section-head rv">
         <span class="eyebrow">Before and after</span>
-        <h2 id="example-title">The AI gets the numbers, not your identity</h2>
-        <p>Each personal detail becomes a placeholder like <code>[PERSON_1]</code>, so the AI can still follow the document. Dollar amounts on tax forms stay, so its answers are still useful.</p>
+        <h2 id="example-title">The AI gets the numbers. Not your name.</h2>
+        <p>Each personal detail becomes a placeholder like <code>[PERSON_1]</code>. Dollar amounts stay, so the AI can still help.</p>
       </div>
 
       <figure class="compare rv" aria-label="Example: part of a W-2 before and after redaction">
@@ -513,32 +523,36 @@
         </div>
       </figure>
 
-      <div class="restore rv" role="group" aria-label="Example: the AI's answer before and after Restore">
-        <div class="bubble">
-          <span class="label">The AI's answer</span>
-          <p><span class="tok">[PERSON_1]</span> earned $65,432.10 from <span class="tok">[ORG_1]</span>, and $7,210.55 was withheld for federal tax.</p>
-        </div>
-        <div class="mid" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17"/><path d="m14 6 6 6-6 6"/></svg>Restore</span></div>
-        <div class="bubble yours">
-          <span class="label">After Restore, on your Mac</span>
-          <p><span class="real">John Q. Public</span> earned $65,432.10 from <span class="real">Acme Widgets Inc</span>, and $7,210.55 was withheld for federal tax.</p>
-        </div>
-      </div>
       <div class="legend-row" aria-label="Key">
         <span><span class="mark">Highlighted</span> found and removed</span>
         <span><span class="tok">[PERSON_1]</span> what the AI sees instead</span>
         <span><span class="kept">$65,432.10</span> kept, so the answer stays useful</span>
       </div>
-      <p class="legend-row">All names and numbers here are invented. In PDFs and images, the details are removed and covered with a black box and a label such as <code>[PERSON_1]</code>. You can also choose realistic fake values or partial masks like <code>***-**-1234</code>.</p>
+      <p class="legend-row">All names and numbers here are invented. In PDFs and photos, each detail is removed and covered by a black box that shows its placeholder.</p>
+
+      <div class="opt">
+        <p class="callout"><strong>Optional: put the real names back</strong>You don't need this. If you like, paste the AI's answer into <span class="ui">Restore</span> and the real names go back in, on your Mac.</p>
+        <div class="restore rv" role="group" aria-label="Optional example: the AI's answer before and after Restore">
+          <div class="bubble">
+            <span class="label">The AI's answer</span>
+            <p><span class="tok">[PERSON_1]</span> earned $65,432.10 from <span class="tok">[ORG_1]</span>, and $7,210.55 was withheld for federal tax.</p>
+          </div>
+          <div class="mid" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17"/><path d="m14 6 6 6-6 6"/></svg>Restore</span></div>
+          <div class="bubble yours">
+            <span class="label">After Restore, on your Mac</span>
+            <p><span class="real">John Q. Public</span> earned $65,432.10 from <span class="real">Acme Widgets Inc</span>, and $7,210.55 was withheld for federal tax.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="boundary" aria-labelledby="boundary-title">
     <div class="wrap">
       <div class="section-head rv">
-        <span class="eyebrow">Two diagrams</span>
-        <h2 id="boundary-title">Only placeholders cross the line</h2>
-        <p>Here's exactly what moves, and what never does.</p>
+        <span class="eyebrow">What leaves your Mac</span>
+        <h2 id="boundary-title">Only the clean copy leaves your Mac</h2>
+        <p>Here's what moves, and what never does.</p>
       </div>
       <div class="dg-wrap">
         <figure class="dg-fig rv">
@@ -546,7 +560,7 @@
           <div class="dg-scroll" role="img" aria-labelledby="dg-flow-title dg-flow-desc">
             <svg class="dg" viewBox="0 0 960 472" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <title id="dg-flow-title">What stays on your Mac</title>
-              <desc id="dg-flow-desc">Your document goes into Redact Your Docs, whose AI model runs on your Mac. Only text with placeholders goes to the AI chat. The AI's answer comes back to Restore on your Mac. The real values are saved on your Mac and never sent.</desc>
+              <desc id="dg-flow-desc">Your document goes into Redact Your Docs, whose AI model runs on your Mac. Only the clean copy, with placeholders instead of personal details, goes to the AI site, and you send it yourself. The real details stay on your Mac and are never sent. Optionally, you can paste the AI's answer back to put the real names in.</desc>
               <defs>
                 <pattern id="dg-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" class="dots"/></pattern>
                 <marker id="dg-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="mk"/></marker>
@@ -573,11 +587,11 @@
               <rect x="222" y="190" width="48" height="13" rx="2" class="mask"/>
               <text x="246" y="200" text-anchor="middle" class="al">DROP</text>
               <rect x="550" y="172" width="104" height="15" rx="2" class="al-chip"/>
-              <text x="602" y="183" text-anchor="middle" class="al-main">PLACEHOLDERS</text>
+              <text x="602" y="183" text-anchor="middle" class="al-main">CLEAN COPY</text>
               <rect x="532" y="237" width="76" height="13" rx="2" class="mask"/>
-              <text x="570" y="247" text-anchor="middle" class="al">YOU PASTE</text>
+              <text x="570" y="247" text-anchor="middle" class="al">OPTIONAL</text>
               <rect x="390" y="267" width="84" height="13" rx="2" class="mask"/>
-              <text x="432" y="277" text-anchor="middle" class="al">REAL VALUES</text>
+              <text x="432" y="277" text-anchor="middle" class="al">REAL DETAILS</text>
               <rect x="514" y="336" width="88" height="13" rx="2" class="mask"/>
               <text x="558" y="346" text-anchor="middle" class="al">NEVER SENT</text>
 
@@ -595,29 +609,29 @@
                 <text x="380" y="232" text-anchor="middle" class="sub">local AI model · offline</text>
               </g>
 
-              <!-- Node: restore key (store) -->
+              <!-- Node: real details (store) -->
               <rect x="276" y="296" width="208" height="64" rx="6" class="box-store"/>
-              <text x="380" y="323" text-anchor="middle" class="name">Restore key</text>
+              <text x="380" y="323" text-anchor="middle" class="name">Real details</text>
               <text x="380" y="341" text-anchor="middle" class="sub">[PERSON_1] = John Q. Public</text>
 
-              <!-- Node: any AI chat (external) -->
+              <!-- Node: any AI site (external) -->
               <rect x="748" y="172" width="184" height="80" rx="6" class="box-ext"/>
-              <text x="840" y="207" text-anchor="middle" class="name">Any AI chat</text>
+              <text x="840" y="207" text-anchor="middle" class="name">Any AI site</text>
               <text x="840" y="225" text-anchor="middle" class="sub">sees [PERSON_1], not you</text>
 
               <!-- legend strip -->
               <line x1="24" y1="408" x2="936" y2="408" class="rule"/>
               <line x1="24" y1="440" x2="56" y2="440" class="ln-main"/>
-              <text x="64" y="443" class="lg">Leaves your Mac (you paste it)</text>
+              <text x="64" y="443" class="lg">Leaves your Mac (you send it)</text>
               <line x1="252" y1="440" x2="284" y2="440" class="ln-ret"/>
-              <text x="292" y="443" class="lg">Comes back (you paste the answer)</text>
+              <text x="292" y="443" class="lg">Optional: the answer comes back</text>
               <line x1="500" y1="440" x2="524" y2="440" class="ln-no"/><line x1="526" y1="432" x2="526" y2="448" class="stop"/>
               <text x="536" y="443" class="lg">Stops at the edge of your Mac</text>
               <rect x="736" y="433" width="14" height="14" rx="2" class="box-focal"/>
               <text x="758" y="443" class="lg">Runs on your Mac</text>
             </svg>
           </div>
-          <figcaption><strong>The line is your Mac.</strong> The app never talks to an AI service itself: you copy the cleaned text out and paste the answer back in. The key that turns <code>[PERSON_1]</code> back into a name is saved on your Mac only.</figcaption>
+          <figcaption><strong>The big box is your Mac.</strong> The app never contacts an AI site. You give the AI the clean copy yourself. The real details stay on your Mac. The dashed line (Restore) is optional.</figcaption>
         </figure>
 
         <figure class="dg-fig rv">
@@ -645,7 +659,7 @@
               <text x="56" y="265" class="lg">Nothing downloaded. Your documents are never part of any download or upload.</text>
             </svg>
           </div>
-          <figcaption><strong>The internet is only for setup.</strong> The AI model is downloaded once, then it runs offline on your Mac. Sizes measured on a test install and rounded. Installing a newer version may download updated parts.</figcaption>
+          <figcaption><strong>The internet is only for setup.</strong> Sizes are rounded, from a test install. A newer version may download updated parts.</figcaption>
         </figure>
       </div>
     </div>
@@ -656,33 +670,33 @@
     <div class="wrap">
       <div class="section-head rv">
         <span class="eyebrow">What runs on your Mac</span>
-        <h2 id="local-title">A local AI model. Offline. On your device.</h2>
-        <p>That's the goal of this tool: your documents are read, checked and redacted on your own computer, never on someone else's. The internet is only used once, to download these parts during setup.</p>
+        <h2 id="local-title">Its AI runs on your Mac. Offline.</h2>
+        <p>Your document is read and redacted here, not on someone else's computer. The internet is only used once, to download these parts at setup.</p>
       </div>
       <div class="models rv">
         <div class="model model-main">
           <span class="label">Finds names, companies, addresses</span>
           <h3>GLiNER2 PII</h3>
-          <p>An open-source AI model made by Fastino for finding personal information, in 7 languages. Downloaded once from Hugging Face (about 1.2 GB), then it runs on your Mac's own processor, with the internet off.</p>
+          <p>An open-source AI model by Fastino, made to find personal details in 7 languages. You download it once (about 1.2 GB).</p>
           <p class="spec">fastino/gliner2-privacy-filter-PII-multi · Apache-2.0 license · pinned version</p>
         </div>
         <div class="model">
           <span class="label">Reads text in scans and photos</span>
           <h3>Apple Vision</h3>
-          <p>The text reader built into macOS. Nothing extra to download, and it never leaves your Mac.</p>
+          <p>The text reader built into macOS. Nothing extra to download. It never leaves your Mac.</p>
         </div>
         <div class="model">
           <span class="label">Finds faces in photos</span>
           <h3>YuNet</h3>
-          <p>A tiny open-source face detector from the OpenCV project (MIT license), checked against a fixed fingerprint when it's downloaded.</p>
+          <p>A small open-source face finder from the OpenCV project. The download is checked to make sure it's the right file.</p>
         </div>
         <div class="model">
           <span class="label">Catches numbers and IDs</span>
           <h3>Built-in rules</h3>
-          <p>Social Security, tax ID, bank, routing, card and phone numbers are caught by pattern rules with checksums. No model needed.</p>
+          <p>Fixed rules catch Social Security, tax ID, bank, routing, card and phone numbers, and check the digits. No AI needed.</p>
         </div>
       </div>
-      <p class="models-note rv">Optional, off by default: an extra-careful "deep scan" with a local language model through the free Ollama app, also on your Mac. Redact Your Docs never sends your documents to an AI service; you choose what to paste into one, after it's cleaned.</p>
+      <p class="models-note rv">Optional, off by default: an extra-careful "deep scan" using the free Ollama app, also on your Mac.</p>
     </div>
   </section>
 
@@ -714,11 +728,11 @@
         </div>
         <div>
           <h3>Real redaction</h3>
-          <p>The text is actually removed, not just covered with a black box. Hidden extras like file metadata, and comments and tracked changes in Word files, are stripped too.</p>
+          <p>The text is really removed, not just covered with a black box. Hidden extras are removed too, like file details, and comments and tracked changes in Word files.</p>
         </div>
         <div>
           <h3>It checks its own work</h3>
-          <p>After redacting, it re-reads every file it made. If anything it removed is still in there, it holds that file back instead of handing it to you.</p>
+          <p>After redacting, it re-reads every file it made. If anything it removed is still in there, it holds that file back.</p>
         </div>
       </div>
     </div>
@@ -730,7 +744,7 @@
         <div class="intro">
           <span class="eyebrow">Why you can trust it</span>
           <h2 id="trust-title">Don't take our word for it. Check.</h2>
-          <p>A privacy tool should be easy to verify. Here's how, in plain terms.</p>
+          <p>Here's how to check, in plain terms.</p>
         </div>
         <div class="tcards">
           <div class="tcard tc-hi">
@@ -751,7 +765,7 @@
           </div>
           <div class="tcard tc-dark">
             <div class="big sm">Setup only</div>
-            <div><h3>The internet is for setup</h3><p>First-time setup downloads the local AI model and tools (about 1.5 GB). After that it works offline. Your files aren't involved, and nothing is sent about them.</p></div>
+            <div><h3>The internet is for setup</h3><p>Setup downloads the AI model and tools once (about 1.5 GB). Your files are never part of it.</p></div>
           </div>
         </div>
       </div>
@@ -759,7 +773,7 @@
       <div class="limits rv">
         <div><h3>Good, not perfect</h3><p>No automatic tool catches everything. Handwriting, very blurry scans and names in less common languages are the weakest spots. Glance at the Review page before you share.</p></div>
         <div><h3>The self-check has limits</h3><p>It catches leftovers of what it found. It can't catch something it never recognized.</p></div>
-        <div><h3>The AI sees what's left</h3><p>Dollar amounts, form names and the rest of the text go to the AI. Make sure you're comfortable with what remains.</p></div>
+        <div><h3>The AI sees what's left</h3><p>Dollar amounts, form names and the rest of the text go to the AI. Check you're comfortable with what remains.</p></div>
         <div><h3>Not a compliance product</h3><p>It can help you share less with AI services. Your own professional and legal obligations still apply.</p></div>
       </div>
     </div>
@@ -839,7 +853,7 @@
         <li>
           <div>
             <h3>Use it in your browser</h3>
-            <p>The page lives at <code>127.0.0.1</code>, which means this computer. Drop a file, click <span class="ui">Redact everything found</span>, then <span class="ui">Copy text for AI</span>. Paste the AI's answer into <span class="ui">Restore</span>.</p>
+            <p>Drop a file, click <span class="ui">Redact everything found</span>, then <span class="ui">Copy text for AI</span>. Paste it into ChatGPT, Claude or another AI site.</p>
           </div>
         </li>
       </ol>
@@ -860,7 +874,7 @@
       <div class="guide-banner">
         <div>
           <h3>Step-by-step guide with pictures</h3>
-          <p>Every click, from download to Restore, with a picture of each screen.</p>
+          <p>Every click, from download to asking AI, with pictures.</p>
         </div>
         <a class="btn btn-ghost" href="guide.html">Open the guide <span aria-hidden="true">→</span></a>
       </div>
@@ -884,23 +898,23 @@
         </details>
         <details>
           <summary>Does it use AI? Is my document sent to an AI to be redacted?</summary>
-          <div class="answer"><p>It uses AI, but a local one. The model that finds names, companies and addresses is <strong>GLiNER2 PII</strong>, an open-source model by Fastino. It's downloaded once during setup and then runs on your Mac's own processor, offline. Your document is never sent to an AI service to be redacted.</p><p>Scans and photos are read with Apple Vision, built into macOS. The only time your text reaches an AI chat is when you paste the cleaned version into one yourself.</p></div>
+          <div class="answer"><p>It uses AI, but a local one. The model that finds names, companies and addresses is <strong>GLiNER2 PII</strong>, an open-source model by Fastino. It's downloaded once during setup. Then it runs on your Mac, offline. Your document is never sent anywhere to be redacted.</p><p>Scans and photos are read with Apple Vision, built into macOS. Your text only reaches an AI site when you paste or upload the clean copy yourself.</p></div>
         </details>
         <details>
           <summary>Does it work offline?</summary>
-          <div class="answer"><p>Yes, after the one-time setup. That's the goal of the tool: everything happens offline, on your device. Setup needs the internet once, to download the local AI model and tools. After that, try it with Wi-Fi off.</p></div>
+          <div class="answer"><p>Yes, after the one-time setup. Setup needs the internet once, to download the local AI model and tools. After that, everything happens on your Mac. Try it with Wi-Fi off.</p></div>
         </details>
         <details>
           <summary>What does the AI actually see?</summary>
-          <div class="answer"><p>Your document with the personal details swapped out, for example: "<code>[PERSON_1]</code> earned $65,432.10 from <code>[ORG_1]</code>." Dollar amounts, form names and box numbers stay. In PDFs and images the AI sees a black box with a label, and faces are blacked out.</p><p>You can also choose realistic fake names, partial masks (<code>***-**-1234</code>) or plain labels.</p></div>
+          <div class="answer"><p>Your document with the personal details swapped out, for example: "<code>[PERSON_1]</code> earned $65,432.10 from <code>[ORG_1]</code>." Dollar amounts, form names and box numbers stay. In PDFs and images the AI sees a black box with the placeholder, and faces are blacked out.</p><p>Instead of placeholders, you can choose realistic fake names, partial masks (<code>***-**-1234</code>) or plain type names like <code>[PERSON]</code>.</p></div>
         </details>
         <details>
           <summary>Do I have to explain the placeholders to the AI?</summary>
-          <div class="answer"><p>No. Text copied with <span class="ui">Copy text for AI</span> starts with a short note that tells the AI what <code>[PERSON_1]</code> and the other labels mean. If you attach the cleaned file instead, paste that note first: it's in the guide.</p></div>
+          <div class="answer"><p>No. Text copied with <span class="ui">Copy text for AI</span> starts with a short note that tells the AI what <code>[PERSON_1]</code> and the other placeholders mean. If you upload the cleaned file instead, paste that note first: it's in the guide.</p></div>
         </details>
         <details>
-          <summary>Can I get the real names back in the AI's answer?</summary>
-          <div class="answer"><p>Yes. Paste the answer into Restore. This works with the default placeholders and with realistic fake values, but not with masks or plain labels. The key that matches placeholders to real names stays on your Mac.</p></div>
+          <summary>Optional: can I put the real names back into the AI's answer?</summary>
+          <div class="answer"><p>Yes, if you want to. You don't need it to use the app. Paste the AI's answer into Restore on your Mac. This works with placeholders like <code>[PERSON_1]</code> and with realistic fake names, but not with masks or plain type names. The list that matches placeholders to real names stays on your Mac.</p></div>
         </details>
         <details>
           <summary>Is it perfect?</summary>
@@ -920,7 +934,7 @@
         </details>
         <details>
           <summary>How do I uninstall it?</summary>
-          <div class="answer"><p>Click Quit on the page, drag the app to the Trash, then delete these folders to remove its settings, restore keys and downloaded tools:</p><p><code>~/Library/Application Support/Redact Your Docs</code><br><code>~/Library/Caches/redactyourdocs</code><br><code>~/Library/Logs/Redact Your Docs</code></p><p>The <a href="guide.html#uninstall">guide</a> shows how to open these folders.</p></div>
+          <div class="answer"><p>Click Quit on the page, drag the app to the Trash, then delete these folders to remove its settings, saved real names and downloaded tools:</p><p><code>~/Library/Application Support/Redact Your Docs</code><br><code>~/Library/Caches/redactyourdocs</code><br><code>~/Library/Logs/Redact Your Docs</code></p><p>The <a href="guide.html#uninstall">guide</a> shows how to open these folders.</p></div>
         </details>
         <details>
           <summary>Is it HIPAA or GDPR compliant? Can I use it for client work?</summary>
@@ -936,7 +950,7 @@
 
   <section class="night end" id="windows" aria-labelledby="end-title">
     <div class="wrap">
-      <h2 id="end-title" class="rv">Ask AI.<br>Keep your name.</h2>
+      <h2 id="end-title" class="rv">Redact locally.<br>Then ask AI.</h2>
       <div class="row rv">
         <a class="btn btn-primary btn-big" href="#download" data-link="download">Download for Mac <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13"/><path d="m6 12 6 6 6-6"/></svg></span></a>
         <a class="btn btn-ghost" href="guide.html">Read the guide <span aria-hidden="true">→</span></a>

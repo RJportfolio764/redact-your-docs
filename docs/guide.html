@@ -100,12 +100,12 @@
   <div class="wrap g-hero">
     <span class="eyebrow">Step-by-step guide</span>
     <h1>Every click, with a picture of each screen</h1>
-    <p class="lede">From download to getting the real names back. You only set it up once. The pictures use an invented W-2 for a made-up person, "John Q. Public". No real data. Tap or click any picture to see it full size.</p>
+    <p class="lede">How to redact a document on your Mac, then ask AI about the clean copy. You set it up once. The pictures use an invented W-2 for "John Q. Public", a made-up person. Tap or click any picture to enlarge it.</p>
     <ul class="g-meta" aria-label="How long it takes">
       <li>First time: <span>a few minutes of clicking, then about 5–20 minutes of waiting, once</span></li>
       <li>After that: <span>about 1 minute per document</span></li>
     </ul>
-    <p class="callout callout-warm local-note"><strong>Everything happens on your device.</strong>Names, companies and addresses are found by a local AI model, <strong>GLiNER2 PII</strong> (open source, by Fastino). It's downloaded once during setup (about 1.2 GB) and then runs offline on your Mac's own processor. Scans and photos are read with Apple Vision, built into macOS. After setup, nothing needs the internet. That's the goal of this tool.</p>
+    <p class="callout callout-warm local-note"><strong>The redacting happens on your Mac, before anything goes to AI.</strong>It uses an AI model that runs on your Mac, <strong>GLiNER2 PII</strong> (open source, by Fastino). You download it once, at setup (about 1.2 GB). After that it works with Wi-Fi off. Only the clean copy you paste or upload reaches an AI site.</p>
   </div>
 
   <div class="wrap g-layout">
@@ -123,7 +123,7 @@
           <li><a href="#step-7"><b>7</b>Check the list</a></li>
           <li><a href="#step-8"><b>8</b>Redact it</a></li>
           <li><a href="#step-9"><b>9</b>Ask your AI</a></li>
-          <li><a href="#step-10"><b>10</b>Put the real names back</a></li>
+          <li><a href="#step-10"><b>10</b>Optional: real names back</a></li>
           <li><a href="#step-11"><b>11</b>Quit</a></li>
           <li><a href="#next-time"><b>→</b>Next time, and how to stop it</a></li>
           <li><a href="#trouble"><b>?</b>If something goes wrong</a></li>
@@ -254,7 +254,7 @@
           <li><span class="ui">Copy text for AI.</span> Copies the cleaned text, ready to paste into a chat. Easiest. With <span class="ui">Include instructions for the AI</span> ticked (the default), the copied text starts with a short note that tells the AI what the placeholders mean.</li>
           <li><span class="ui">Download <em>your-file</em>.redacted.pdf.</span> Saves the cleaned file in Downloads, so you can attach it in the chat.</li>
         </ul>
-        <p>This is what the AI will see. Your details are replaced by labels like <code>[PERSON_1]</code> and <code>[SSN_1]</code>, and the dollar amounts stay, so the AI can still help:</p>
+        <p>This is what the AI will see. Your details are replaced by placeholders like <code>[PERSON_1]</code> and <code>[SSN_1]</code>, and the dollar amounts stay, so the AI can still help:</p>
         <figure class="shot">
           <a href="images/quickstart-05-what-the-ai-sees.png"><img src="images/quickstart-05-what-the-ai-sees.png" width="1600" height="757" loading="lazy" decoding="async" alt="The redacted W-2: name, SSN, employer ID, employer and addresses are black boxes labelled [PERSON_1], [SSN_1], [EIN_1], [ORG_1] and [ADDRESS_1]; wages and tax amounts are still readable."></a>
         </figure>
@@ -265,9 +265,9 @@
         <ol>
           <li>Open ChatGPT, Claude, Gemini or whichever AI you use.</li>
           <li>Paste the text you copied in Step 8 (<kbd>Cmd</kbd>+<kbd>V</kbd>), or attach the <code>.redacted.pdf</code>.</li>
-          <li><strong>If you're attaching the file</strong> (or you unticked Include instructions for the AI), first paste the note below. It tells the AI what <code>[PERSON_1]</code> and the other labels mean and asks it to keep them as they are. You need it once per conversation.</li>
+          <li><strong>If you're attaching the file</strong> (or you unticked Include instructions for the AI), first paste the note below. It tells the AI what <code>[PERSON_1]</code> and the other placeholders mean and asks it to keep them as they are. You need it once per conversation.</li>
           <li>Ask your question, for example: <em>"Explain this W-2. Does the tax withheld look normal?"</em></li>
-          <li>When the AI answers, copy its whole answer.</li>
+          <li>Read the AI's answer. That's it: you're done.</li>
         </ol>
         <details class="note-box">
           <summary>Show the note for the AI</summary>
@@ -300,14 +300,15 @@ Document follows.</pre>
       </section>
 
       <section class="g-step" id="step-10" aria-labelledby="s10-title">
-        <h2 id="s10-title"><span class="n">Step 10</span>Put the real names back <span class="t">30 seconds</span></h2>
+        <h2 id="s10-title"><span class="n">Step 10 · Optional</span>Put the real names back <span class="t">30 seconds</span></h2>
+        <p>This step is optional. Skip it if you don't need the real names in the AI's answer.</p>
         <figure class="shot">
           <a href="images/quickstart-06-restore.png"><img src="images/quickstart-06-restore.png" width="1600" height="1176" loading="lazy" decoding="async" alt="Restore page: the AI's answer with [PERSON_1] and [SSN_1] pasted in the top box, and the same answer with the real name and number in the bottom box."></a>
         </figure>
         <ol>
           <li>Back on the Redact Your Docs page, click <span class="ui">Restore</span> at the top.</li>
           <li>Check the box at the top shows the right document (the newest one is picked for you).</li>
-          <li>Paste the AI's answer into <span class="ui">The AI's answer</span>.</li>
+          <li>Copy the AI's whole answer and paste it into <span class="ui">The AI's answer</span>.</li>
           <li>Click <span class="ui">Restore</span>. The box below shows the answer with the real names and numbers back in.</li>
           <li>Click <span class="ui">Copy restored text</span> if you want to keep it.</li>
         </ol>
@@ -362,8 +363,8 @@ Document follows.</pre>
         <p>You (or someone) clicked Quit. Open the app again.</p>
         <h3>It missed something, or blacked out something it shouldn't have.</h3>
         <p>Use Review (<a href="#step-7">Step 7</a>): untick items, or tick Draw a box and draw over anything it missed. Handwriting, very blurry scans and names in less common languages are the weakest spots. Always glance over the result before you share it.</p>
-        <h3>Restore left some [PERSON_1] labels in place.</h3>
-        <p>Make sure the right document is picked at the top of the Restore page. Restore only works with the default label style (and the "realistic fake values" style), not with masks or plain labels.</p>
+        <h3>Restore left some [PERSON_1] placeholders in place.</h3>
+        <p>Make sure the right document is picked at the top of the Restore page. Restore only works with placeholders like [PERSON_1] (and the "realistic fake values" style), not with masks or plain type names.</p>
       </section>
 
       <section class="g-step" id="private" aria-labelledby="private-title">
