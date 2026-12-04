@@ -58,9 +58,10 @@
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 10px; }
 .guide-link { font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
 .guide-link:hover { border-bottom-color: var(--ink); }
-.trust-line { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.trust-line li::before { content: "✕ "; color: var(--ink); }
-.trust-line li.yes::before { content: "✓ "; }
+.heads-up { margin: 14px 0 0; font-size: .92rem; line-height: 1.5; color: var(--ink-2); }
+.heads-up a { color: inherit; font-weight: 600; }
+.trust-line { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--mono); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.trust-line li::before { content: "✓ "; color: var(--ink); }
 /* the product "photo": the stageshow illustration */
 .demo-fig { margin: 0; position: relative; }
 .demo-fig .hero-mount { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--sheet); }
@@ -187,6 +188,33 @@
 @media (max-width: 800px) { .swipe { display: block; } }
 .dg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); }
 .dg-scroll svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.dgm { display: none; }
+@media (max-width: 640px) {
+  .dg-fig .dg-scroll, .dg-fig .swipe { display: none; }
+  .dgm { display: block; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); padding: 18px 16px; }
+  .dgm-zone { border: 1.5px dashed var(--line-strong); border-radius: 10px; padding: 30px 14px 16px; position: relative; }
+  .dgm-tag { position: absolute; top: -10px; left: 12px; background: var(--ink); color: var(--paper, #fbfaf7); font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; }
+  .dgm-box { border: 1px solid var(--line-strong); border-radius: 8px; padding: 12px 14px; font-weight: 600; font-size: 1rem; background: var(--sheet); }
+  .dgm-box small { display: block; font-weight: 400; font-size: .86rem; color: var(--muted); margin-top: 2px; }
+  .dgm-focal { border: 2px solid var(--ink); background: var(--hi); color: #111110; }
+  .dgm-focal small { color: #3b3a36; }
+  .dgm-store { border-style: dashed; }
+  .dgm-ext { border-style: solid; }
+  .dgm-arrow { text-align: center; font-size: 1.1rem; line-height: 1; padding: 8px 0; color: var(--ink); }
+  .dgm-arrow span { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-left: 6px; vertical-align: 2px; }
+  .dgm-out { padding: 12px 0; }
+  .dgm-arrow .dgm-chip { background: var(--ink); color: var(--sheet); padding: 3px 8px; border-radius: 3px; }
+  .dgm-opt { margin: 12px 0 0; font-size: .9rem; color: var(--muted); line-height: 1.5; }
+  .dgm-row { display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .dgm-row b { color: var(--ink); font-size: .95rem; }
+  .dgm-bar { display: flex; gap: 2px; height: 26px; margin: 8px 0 12px; }
+  .dgm-bar i:nth-child(1), .dgm-keys li:nth-child(1) i { background: var(--ink); }
+  .dgm-bar i:nth-child(2), .dgm-keys li:nth-child(2) i { background: var(--muted); }
+  .dgm-bar i:nth-child(3), .dgm-keys li:nth-child(3) i { background: var(--hi); }
+  .dgm-keys { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 6px; font-size: .9rem; }
+  .dgm-keys i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 8px; vertical-align: -1px; }
+  .dgm-zero { border-top: 1px solid var(--line); padding-top: 14px; }
+}
 .dg-fig figcaption { margin-top: 12px; font-size: .9rem; color: var(--muted); max-width: 70ch; }
 .dg-fig figcaption strong { color: var(--ink); }
 .dg { font-family: var(--sans); }
@@ -231,7 +259,7 @@
 .models { display: grid; gap: 10px; }
 @media (min-width: 900px) { .models { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
 .model { border: 1px solid var(--night-line); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
-.model h3 { font-family: var(--display); font-stretch: 110%; font-weight: 600; font-size: 1.5rem; letter-spacing: -.03em; margin: 0; color: var(--on-night); }
+.model h3 { font-family: var(--display); font-stretch: 110%; font-weight: 600; font-size: 1.3rem; line-height: 1.15; letter-spacing: -.03em; margin: 0; color: var(--on-night); }
 .model p { margin: 0; color: var(--on-night-muted); font-size: .95rem; line-height: 1.55; }
 .model .label { margin: 0; color: var(--on-night-muted); }
 .model-main { background: var(--hi); border-color: var(--hi); }
@@ -389,8 +417,8 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Redact Your Docs, back to top"><img src="favicon.svg" alt="" width="26" height="26"><span>Redact Your Docs</span></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#how">How it works</a>
       <a href="#use-cases">Use cases</a>
+      <a href="#how">How it works</a>
       <a href="#local">Local AI</a>
       <a href="#trust">Privacy</a>
       <a href="#install">Install</a>
@@ -427,11 +455,12 @@
               <a class="btn btn-primary btn-big" href="#download" data-link="download">Download for Mac <span class="disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v13"/><path d="m6 12 6 6 6-6"/></svg></span></a>
               <a class="guide-link" href="guide.html">Step-by-step guide with pictures <span aria-hidden="true">→</span></a>
             </div>
+            <p class="heads-up"><strong>Heads-up:</strong> the first time you open it, your Mac shows a warning. That's normal for free apps that aren't in Apple's paid program. It takes 3 clicks, once. <a href="#security-warning">See how</a></p>
             <ul class="trust-line" aria-label="At a glance">
-              <li>No account</li>
+              <li>Free</li>
+              <li>No account needed</li>
               <li>No subscription</li>
-              <li class="yes">Free</li>
-              <li class="yes">Open source</li>
+              <li>Open source</li>
             </ul>
           </div>
         </div>
@@ -491,39 +520,7 @@
     </div>
   </section>
 
-  <section id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="section-head rv">
-        <span class="eyebrow">How it works</span>
-        <h2 id="how-title">Three steps. About a minute.</h2>
-        <p>Steps 1 and 2 happen on your Mac. Step 3 is the only time anything goes to AI.</p>
-      </div>
-      <ol class="steps rv">
-        <li>
-          <h3>Drop your file</h3>
-          <p>Drag a PDF, photo, Word, Excel or PowerPoint file onto the page.</p>
-        </li>
-        <li>
-          <h3>Check, then redact</h3>
-          <p>It finds names, addresses, Social Security numbers, bank numbers and more. Untick anything you want to keep. Draw a box over anything it missed. Then click <span class="ui">Redact everything found</span>.</p>
-        </li>
-        <li>
-          <h3>Review, then share with AI</h3>
-          <p><strong>Always check the redacted copy before uploading or pasting it.</strong> Make sure every detail you want to keep private has been removed or masked.</p>
-          <p>Click <span class="ui">Copy text for AI</span>, then paste it into ChatGPT, Claude or Gemini. A short note at the top explains placeholders like <code>[PERSON_1]</code> to the AI. Or upload the cleaned file instead.</p>
-        </li>
-      </ol>
-      <figure class="demo-video rv">
-        <video controls preload="none" playsinline poster="media/demo-poster.jpg" width="1280" height="720" aria-label="One-minute demo of Redact Your Docs">
-          <source src="media/demo.mp4" type="video/mp4">
-          <track kind="captions" src="media/demo.vtt" srclang="en" label="English" default>
-        </video>
-        <figcaption>1-minute demo, with captions. Everything shown is invented sample data.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section id="use-cases" aria-labelledby="use-cases-title">
+  <section id="use-cases" class="section-alt" aria-labelledby="use-cases-title">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Use cases</span>
@@ -557,6 +554,38 @@
           <p class="case-mask"><strong>Review and mask</strong><span>Name, email address and phone number</span></p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <span class="eyebrow">How it works</span>
+        <h2 id="how-title">Three steps. About a minute.</h2>
+        <p>Steps 1 and 2 happen on your Mac. Step 3 is the only time anything goes to AI.</p>
+      </div>
+      <ol class="steps rv">
+        <li>
+          <h3>Drop your file</h3>
+          <p>Drag a PDF, photo, Word, Excel or PowerPoint file onto the page.</p>
+        </li>
+        <li>
+          <h3>Check, then redact</h3>
+          <p>It finds names, addresses, Social Security numbers, bank numbers and more. Untick anything you want to keep. Draw a box over anything it missed. Then click <span class="ui">Redact everything found</span>.</p>
+        </li>
+        <li>
+          <h3>Review, then share with AI</h3>
+          <p><strong>Always check the redacted copy before uploading or pasting it.</strong> Make sure every detail you want to keep private has been removed or masked.</p>
+          <p>Click <span class="ui">Copy text for AI</span>, then paste it into ChatGPT, Claude or Gemini. A short note at the top explains placeholders like <code>[PERSON_1]</code> to the AI. Or upload the cleaned file instead.</p>
+        </li>
+      </ol>
+      <figure class="demo-video rv">
+        <video controls preload="none" playsinline poster="media/demo-poster.jpg" width="1280" height="720" aria-label="One-minute demo of Redact Your Docs">
+          <source src="media/demo.mp4" type="video/mp4">
+          <track kind="captions" src="media/demo.vtt" srclang="en" label="English" default>
+        </video>
+        <figcaption>1-minute demo, with captions. Everything shown is invented sample data.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -708,7 +737,20 @@
               <text x="758" y="443" class="lg">Runs on your Mac</text>
             </svg>
           </div>
-          <figcaption><strong>The big box is your Mac.</strong> The app never contacts an AI site. You give the AI the clean copy yourself. The real details stay on your Mac. The dashed line (Restore) is optional.</figcaption>
+          <div class="dgm">
+            <div class="dgm-zone">
+              <span class="dgm-tag">Your Mac · this computer</span>
+              <div class="dgm-box">Your document<small>PDF · photo · Word · Excel</small></div>
+              <div class="dgm-arrow">↓ <span>Drop</span></div>
+              <div class="dgm-box dgm-focal">Redact Your Docs<small>Local AI model · offline</small></div>
+              <div class="dgm-arrow">↓ <span>Real details</span></div>
+              <div class="dgm-box dgm-store">Real details stay here<small>[PERSON_1] = John Q. Public · never sent</small></div>
+            </div>
+            <div class="dgm-arrow dgm-out">↓ <span class="dgm-chip">Clean copy · you send it</span></div>
+            <div class="dgm-box dgm-ext">Any AI site<small>Sees [PERSON_1], not you</small></div>
+            <p class="dgm-opt">Optional: paste the AI's answer back into Restore to put the real names in, on your Mac.</p>
+          </div>
+          <figcaption><strong>The big box is your Mac.</strong> The app never contacts an AI site. You give the AI the clean copy yourself. The real details stay on your Mac. Putting the real names back (Restore) is optional.</figcaption>
         </figure>
 
         <figure class="dg-fig rv">
@@ -736,6 +778,17 @@
               <text x="56" y="265" class="lg">Nothing downloaded. Your documents are never part of any download or upload.</text>
             </svg>
           </div>
+          <div class="dgm">
+            <div class="dgm-row"><span>First-time setup, once</span><b>≈ 1.5 GB</b></div>
+            <div class="dgm-bar"><i style="width:76%"></i><i style="width:22%"></i><i style="width:2%"></i></div>
+            <ul class="dgm-keys">
+              <li><i></i>Local AI model (GLiNER2 PII) · 1.15 GB</li>
+              <li><i></i>App building blocks · 0.35 GB</li>
+              <li><i></i>Python · under 0.05 GB</li>
+            </ul>
+            <div class="dgm-row dgm-zero"><span>Every launch after that</span><b>0 GB</b></div>
+            <p class="dgm-opt">Nothing downloaded. Your documents are never part of any download or upload.</p>
+          </div>
           <figcaption><strong>The internet is only for setup.</strong> Sizes are rounded, from a test install. A newer version may download updated parts.</figcaption>
         </figure>
       </div>
@@ -752,25 +805,25 @@
       </div>
       <div class="models rv">
         <div class="model model-main">
-          <span class="label">Finds names, companies, addresses</span>
-          <h3>GLiNER2 PII</h3>
-          <p>An open-source AI model by Fastino, made to find personal details in 7 languages. You download it once (about 1.2 GB).</p>
-          <p class="spec">fastino/gliner2-privacy-filter-PII-multi · Apache-2.0 license · pinned version</p>
+          <span class="label">Local AI model</span>
+          <h3>Finds names, companies and addresses</h3>
+          <p>An open-source AI model called <strong>GLiNER2 PII</strong>, made to spot personal details. You download it once (about 1.2 GB). After that it runs on your Mac, offline.</p>
+          <p class="spec">Free and open source · Made by Fastino</p>
         </div>
         <div class="model">
-          <span class="label">Reads text in scans and photos</span>
-          <h3>Apple Vision</h3>
-          <p>The text reader built into macOS. Nothing extra to download. It never leaves your Mac.</p>
+          <span class="label">Built into your Mac</span>
+          <h3>Reads text in scans and photos</h3>
+          <p>Apple's own text reader (Apple Vision). Nothing extra to download, and it never leaves your Mac.</p>
         </div>
         <div class="model">
-          <span class="label">Finds faces in photos</span>
-          <h3>YuNet</h3>
-          <p>A small open-source face finder from the OpenCV project. The download is checked to make sure it's the right file.</p>
+          <span class="label">Small face finder</span>
+          <h3>Finds faces in photos</h3>
+          <p>A small, free face finder called YuNet. After it downloads, the app checks it's the right file.</p>
         </div>
         <div class="model">
-          <span class="label">Catches numbers and IDs</span>
-          <h3>Built-in rules</h3>
-          <p>Fixed rules catch Social Security, tax ID, bank, routing, card and phone numbers, and check the digits. No AI needed.</p>
+          <span class="label">No AI needed</span>
+          <h3>Catches numbers and IDs</h3>
+          <p>Fixed rules catch Social Security, tax ID, bank, routing, card and phone numbers, and check the digits.</p>
         </div>
       </div>
       <p class="models-note rv">Optional, off by default: an extra-careful "deep scan" using the free Ollama app, also on your Mac.</p>
@@ -893,7 +946,7 @@
         </li>
         <li id="security-warning">
           <div>
-            <h3>Open it, and get past the security warning <span class="time">2 minutes, once</span></h3>
+            <h3>Open it. Your Mac shows a warning once <span class="time">2 minutes, once</span></h3>
             <p>Double-click <span class="ui">Redact Your Docs</span> in Applications. Your Mac will say: <em>"Apple could not verify 'Redact Your Docs' is free of malware…"</em></p>
             <p class="callout"><strong>This is expected.</strong>Your Mac shows this for every app that isn't distributed through Apple's paid developer program. Redact Your Docs is free and isn't part of it. Nothing has run yet.</p>
             <ol class="mac-steps">
