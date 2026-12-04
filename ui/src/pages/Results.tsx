@@ -190,7 +190,7 @@ export function Results({ jobId }: { jobId: string }) {
                   {values > 0 && values !== total && (
                     <span className="muted"> ({plural(values, "different value")}: some appear more than once. Restore shows {plural(values, "replaced value")}.)</span>
                   )}
-                  <div className="muted small">Download the redacted files below. Each file shows whether its check passed.</div>
+                  <div className="muted small">Download the redacted files below. Each file shows whether its check passed. Look over each one before you share it.</div>
                 </>
               ) : (
                 <>

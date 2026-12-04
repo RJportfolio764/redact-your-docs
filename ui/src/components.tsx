@@ -376,7 +376,13 @@ export function countsByCategory(findings: Finding[]) {
 }
 
 export function VerifyBadge({ status, verify }: { status: string; verify: { errors: string[]; leftovers: Finding[] } | null }) {
-  if (status === "verified") return <div className="verify ok">✓ verified — none of the removed data remains in the output</div>;
+  if (status === "verified")
+    return (
+      <>
+        <div className="verify ok">✓ verified — none of the removed data remains in the output</div>
+        <div className="verify-note">It can still miss things it didn't find. Look over the file or text before you share it.</div>
+      </>
+    );
   if (status === "needs_review")
     return <div className="verify warn">⚠ Check before sharing: {plural(verify?.leftovers.length || 0, "possible leftover")}: {verify?.leftovers.slice(0, 3).map((l) => l.text).join(", ")}</div>;
   if (status === "failed") return <div className="verify bad">✗ verification failed — output withheld{verify?.errors?.length ? ": " + verify.errors[0] : ""}</div>;

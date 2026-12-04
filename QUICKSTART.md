@@ -118,6 +118,7 @@ Worth doing for anything important. Detection is good, not perfect.
 
 1. Click the blue **Redact everything found** button (or **Redact & verify** on the Review page).
 2. Wait for the green line: **✓ verified — none of the removed data remains in the output.** The app double-checks its own work before it lets you have the file.
+   "Verified" means what it removed is really gone. It can still miss things it didn't find, so look over the file or text before you share it.
    If you see a yellow **⚠** line instead, it spotted something that might still be personal: look at what it lists (use **Review** if needed) before you share the file.
 
 ![After redacting: a green "verified" line, a "Download W-2 2025.redacted.pdf" button, a "Copy text for AI" button and the "Include instructions for the AI" checkbox, ticked](docs/images/quickstart-04-redacted-copy-for-llm.png)

@@ -113,6 +113,7 @@ export function Drop({ health }: { health: Health | null }) {
             )}
           </div>
           {out && <textarea style={{ marginTop: 10 }} readOnly value={out.text} />}
+          {out && <div className="verify-note">It can still miss things it didn't find. Read the scrubbed text before you share it.</div>}
         </div>
       )}
 
