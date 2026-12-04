@@ -1,6 +1,6 @@
 [project]
 name = "redactyourdocs"
-version = "0.2.1"
+version = "0.2.2"
 description = "Local PII redaction for documents before they go into an AI. Runs on your Mac."
 readme = "README.md"
 license = "AGPL-3.0-or-later"

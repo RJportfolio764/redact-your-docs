@@ -9,7 +9,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 APP_NAME = "Redact Your Docs"
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 
 CACHE_DIR = Path(os.environ.get("REDACTYOURDOCS_CACHE", str(Path.home() / "Library" / "Caches" / "redactyourdocs")))
 DATA_DIR = Path(os.environ.get("REDACTYOURDOCS_DATA", str(Path.home() / "Library" / "Application Support" / APP_NAME)))
